@@ -213,7 +213,7 @@ namespace RDF
 		__COUNT_EXCEED				= 4						//	validation was finished because of reach of issue's numbers limit
 	};
 
-	public class STEPEngine
+	public class CIS2Engine
 	{
 		public const int sdaiTYPE			 = 0;			//	C++ API generator specific
 
@@ -249,9 +249,9 @@ namespace RDF
 		public const int_t engiGLOBALID      = sdaiEXPRESSSTRING + 1;
 
 #if LINUX
-		public const string libstepengine = @"libstepengine.so";	//	Linux shared library
+		public const string libcis2engine = @"libcis2engine.so";	//	Linux shared library
 #else
-		public const string libstepengine = @"stepengine.dll";		//	Windows DLL
+		public const string libcis2engine = @"cis2engine.dll";		//	Windows DLL
 #endif
 
 		//
@@ -259,41 +259,41 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		SetSPFFHeader                                           (https://rdf.bg/stepdoc/index.html?topic=SetSPFFHeader&lang=CS64)
+		///		SetSPFFHeader                                           (https://rdf.bg/cis2doc/index.html?topic=SetSPFFHeader&lang=CS64)
 		///
 		///	This call is an aggregate of several SetSPFFHeaderItem calls. In several cases the header can be set easily with this call. In case an argument is zero, this argument will not be updated, i.e. it will not be filled with 0.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "SetSPFFHeader")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeader")]
 		public static extern void SetSPFFHeader(int_t model, string description, string implementationLevel, string name, string timeStamp, string author, string organization, string preprocessorVersion, string originatingSystem, string authorization, string fileSchema);
 
-		[DllImport(libstepengine, EntryPoint = "SetSPFFHeader")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeader")]
 		public static extern void SetSPFFHeader(int_t model, byte[] description, byte[] implementationLevel, byte[] name, byte[] timeStamp, byte[] author, byte[] organization, byte[] preprocessorVersion, byte[] originatingSystem, byte[] authorization, byte[] fileSchema);
 
 		/// <summary>
-		///		SetSPFFHeaderItem                                       (https://rdf.bg/stepdoc/index.html?topic=SetSPFFHeaderItem&lang=CS64)
+		///		SetSPFFHeaderItem                                       (https://rdf.bg/cis2doc/index.html?topic=SetSPFFHeaderItem&lang=CS64)
 		///
 		///	This call can be used to write a specific header item, the source code example is larger to show and explain how this call can be used.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "SetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeaderItem")]
 		public static extern int_t SetSPFFHeaderItem(int_t model, int_t itemIndex, int_t itemSubIndex, int_t valueType, string value);
 
-		[DllImport(libstepengine, EntryPoint = "SetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "SetSPFFHeaderItem")]
 		public static extern int_t SetSPFFHeaderItem(int_t model, int_t itemIndex, int_t itemSubIndex, int_t valueType, byte[] value);
 
 		/// <summary>
-		///		GetSPFFHeaderItem                                       (https://rdf.bg/stepdoc/index.html?topic=GetSPFFHeaderItem&lang=CS64)
+		///		GetSPFFHeaderItem                                       (https://rdf.bg/cis2doc/index.html?topic=GetSPFFHeaderItem&lang=CS64)
 		///
 		///	This call can be used to read a specific header item, the source code example is larger to show and explain how this call can be used.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetSPFFHeaderItem")]
+		[DllImport(libcis2engine, EntryPoint = "GetSPFFHeaderItem")]
 		public static extern int_t GetSPFFHeaderItem(int_t model, int_t itemIndex, int_t itemSubIndex, int_t valueType, out IntPtr value);
 
 		/// <summary>
-		///		GetDateTime                                             (https://rdf.bg/stepdoc/index.html?topic=GetDateTime&lang=CS64)
+		///		GetDateTime                                             (https://rdf.bg/cis2doc/index.html?topic=GetDateTime&lang=CS64)
 		///
 		///	Returns an current date and time according to ISO 8601 without time zone, i.e. formatted as '2099-12-31T23:59:59'.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetDateTime")]
+		[DllImport(libcis2engine, EntryPoint = "GetDateTime")]
 		public static extern IntPtr GetDateTime(int_t model, out IntPtr dateTimeStamp);
 
 		public static string GetDateTime(int_t model)
@@ -304,11 +304,11 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetDateTimeW                                            (https://rdf.bg/stepdoc/index.html?topic=GetDateTimeW&lang=CS64)
+		///		GetDateTimeW                                            (https://rdf.bg/cis2doc/index.html?topic=GetDateTimeW&lang=CS64)
 		///
 		///	Returns an current date and time according to ISO 8601 without time zone, i.e. formatted as '2099-12-31T23:59:59'.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetDateTimeW")]
+		[DllImport(libcis2engine, EntryPoint = "GetDateTimeW")]
 		public static extern IntPtr GetDateTimeW(int_t model, out IntPtr dateTimeStamp);
 
 		public static string GetDateTimeW(int_t model)
@@ -319,11 +319,11 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetLibraryIdentifier                                    (https://rdf.bg/stepdoc/index.html?topic=GetLibraryIdentifier&lang=CS64)
+		///		GetLibraryIdentifier                                    (https://rdf.bg/cis2doc/index.html?topic=GetLibraryIdentifier&lang=CS64)
 		///
 		///	Returns an identifier for the current instance of this library including date stamp and revision number.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetLibraryIdentifier")]
+		[DllImport(libcis2engine, EntryPoint = "GetLibraryIdentifier")]
 		public static extern IntPtr GetLibraryIdentifier(out IntPtr libraryIdentifier);
 
 		public static string GetLibraryIdentifier()
@@ -334,11 +334,11 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetLibraryIdentifierW                                   (https://rdf.bg/stepdoc/index.html?topic=GetLibraryIdentifierW&lang=CS64)
+		///		GetLibraryIdentifierW                                   (https://rdf.bg/cis2doc/index.html?topic=GetLibraryIdentifierW&lang=CS64)
 		///
 		///	Returns an identifier for the current instance of this library including date stamp and revision number.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetLibraryIdentifierW")]
+		[DllImport(libcis2engine, EntryPoint = "GetLibraryIdentifierW")]
 		public static extern IntPtr GetLibraryIdentifierW(out IntPtr libraryIdentifier);
 
 		public static string GetLibraryIdentifierW()
@@ -349,11 +349,11 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSchemaName                                           (https://rdf.bg/stepdoc/index.html?topic=GetSchemaName&lang=CS64)
+		///		GetSchemaName                                           (https://rdf.bg/cis2doc/index.html?topic=GetSchemaName&lang=CS64)
 		///
 		///	Returns the value as defined by SCHEMA in the loaded EXPRESS schema.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetSchemaName")]
+		[DllImport(libcis2engine, EntryPoint = "GetSchemaName")]
 		public static extern IntPtr GetSchemaName(int_t model, out IntPtr schemaName);
 
 		public static string GetSchemaName(int_t model)
@@ -364,11 +364,11 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		GetSchemaNameW                                          (https://rdf.bg/stepdoc/index.html?topic=GetSchemaNameW&lang=CS64)
+		///		GetSchemaNameW                                          (https://rdf.bg/cis2doc/index.html?topic=GetSchemaNameW&lang=CS64)
 		///
 		///	Returns the value as defined by SCHEMA in the loaded EXPRESS schema.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetSchemaNameW")]
+		[DllImport(libcis2engine, EntryPoint = "GetSchemaNameW")]
 		public static extern IntPtr GetSchemaNameW(int_t model, out IntPtr schemaName);
 
 		public static string GetSchemaNameW(int_t model)
@@ -379,20 +379,20 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiSetMappingSupport                                   (https://rdf.bg/stepdoc/index.html?topic=engiSetMappingSupport&lang=CS64)
+		///		engiSetMappingSupport                                   (https://rdf.bg/cis2doc/index.html?topic=engiSetMappingSupport&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiSetMappingSupport")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetMappingSupport")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiSetMappingSupport(int_t entity, [param: MarshalAs(UnmanagedType.U1)] bool enable);
 
 		/// <summary>
-		///		engiGetMappingSupport                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetMappingSupport&lang=CS64)
+		///		engiGetMappingSupport                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetMappingSupport&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetMappingSupport")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetMappingSupport")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiGetMappingSupport(int_t entity);
 
@@ -407,453 +407,453 @@ namespace RDF
 		public delegate void WriteCallBackFunction(IntPtr value, Int64 size);
 
 		/// <summary>
-		///		sdaiCreateModelBN                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateModelBN&lang=CS64)
+		///		sdaiCreateModelBN                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateModelBN&lang=CS64)
 		///
 		///	This function creates and empty model (we expect with a schema file given).
 		///	Attributes repository and fileName will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern int_t sdaiCreateModelBN(int_t repository, string fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern int_t sdaiCreateModelBN(int_t repository, string fileName, byte[] schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern int_t sdaiCreateModelBN(int_t repository, byte[] fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBN")]
 		public static extern int_t sdaiCreateModelBN(int_t repository, byte[] fileName, byte[] schemaName);
 
 		public static int_t sdaiCreateModelBN(int_t repository, string schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBN(repository, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBN(repository, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		public static int_t sdaiCreateModelBN(int_t repository, byte[] schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBN(repository, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBN(repository, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		public static int_t sdaiCreateModelBN(string schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBN(0, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBN(0, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		public static int_t sdaiCreateModelBN(byte[] schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBN(0, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBN(0, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		/// <summary>
-		///		sdaiCreateModelBNUnicode                                (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateModelBNUnicode&lang=CS64)
+		///		sdaiCreateModelBNUnicode                                (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateModelBNUnicode&lang=CS64)
 		///
 		///	This function creates and empty model (we expect with a schema file given).
 		///	Attributes repository and fileName will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern int_t sdaiCreateModelBNUnicode(int_t repository, string fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern int_t sdaiCreateModelBNUnicode(int_t repository, string fileName, byte[] schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern int_t sdaiCreateModelBNUnicode(int_t repository, byte[] fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateModelBNUnicode")]
 		public static extern int_t sdaiCreateModelBNUnicode(int_t repository, byte[] fileName, byte[] schemaName);
 
 		public static int_t sdaiCreateModelBNUnicode(int_t repository, string schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBNUnicode(repository, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBNUnicode(repository, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		public static int_t sdaiCreateModelBNUnicode(int_t repository, byte[] schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBNUnicode(repository, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBNUnicode(repository, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		public static int_t sdaiCreateModelBNUnicode(string schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBNUnicode(0, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBNUnicode(0, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		public static int_t sdaiCreateModelBNUnicode(byte[] schemaName)
 		{
-			int_t model = RDF.STEPEngine.sdaiCreateModelBNUnicode(0, string.Empty, schemaName);
+			int_t model = RDF.CIS2Engine.sdaiCreateModelBNUnicode(0, string.Empty, schemaName);
 
 			//	HEADER;
 			//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
-			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-			//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
+			//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'CIS/2 Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
+			//	FILE_SCHEMA(('STRUCTURAL_FRAME_SCHEMA'));
 			//	ENDSEC;
 
 			//  set Description
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 0, 0, RDF.STEPEngine.sdaiSTRING, "ViewDefinition [ReferenceView]");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 0, 0, RDF.CIS2Engine.sdaiSTRING, "ViewDefinition [ReferenceView]");
 
 			//  set Implementation Level
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 1, 0, RDF.STEPEngine.sdaiSTRING, "2;1");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 1, 0, RDF.CIS2Engine.sdaiSTRING, "2;1");
 
 			//  set Name
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 2, 0, RDF.STEPEngine.sdaiSTRING, "Header example.stp");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 2, 0, RDF.CIS2Engine.sdaiSTRING, "Header example.stp");
 
 			//  set Time Stamp
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 3, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetDateTime(model));		//	'2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 3, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetDateTime(model));		//	'2099-12-31T23:59:59'
 
 			//  set Author
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 4, 0, RDF.STEPEngine.sdaiSTRING, "Peter Bonsma");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 4, 0, RDF.CIS2Engine.sdaiSTRING, "Peter Bonsma");
 
 			//  set Organization
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 5, 0, RDF.STEPEngine.sdaiSTRING, "RDF Ltd.");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 5, 0, RDF.CIS2Engine.sdaiSTRING, "RDF Ltd.");
 
 			//	set Preprocessor Version
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 6, 0, RDF.STEPEngine.sdaiSTRING, GetLibraryIdentifier());					//	'STEP Engine Library, revision 9999, 2099-12-31T23:59:59'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 6, 0, RDF.CIS2Engine.sdaiSTRING, GetLibraryIdentifier());					//	'CIS2 Engine Library, revision 9999, 2099-12-31T23:59:59'
 
 			//  set Originating System
-			//RDF.STEPEngine.SetSPFFHeaderItem(model, 7, 0, RDF.STEPEngine.sdaiSTRING, "Company - Application - 1.0.0.0");
+			//RDF.CIS2Engine.SetSPFFHeaderItem(model, 7, 0, RDF.CIS2Engine.sdaiSTRING, "Company - Application - 1.0.0.0");
 
 			//  set Authorization
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 8, 0, RDF.STEPEngine.sdaiSTRING, "none");
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 8, 0, RDF.CIS2Engine.sdaiSTRING, "none");
 
 			//	set File Schema
-			RDF.STEPEngine.SetSPFFHeaderItem(model, 9, 0, RDF.STEPEngine.sdaiSTRING, RDF.STEPEngine.GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
+			RDF.CIS2Engine.SetSPFFHeaderItem(model, 9, 0, RDF.CIS2Engine.sdaiSTRING, RDF.CIS2Engine.GetSchemaName(model));		//	'STRUCTURAL_FRAME_SCHEMA'
 
 			return model;
 		}
 
 		/// <summary>
-		///		sdaiOpenModelBN                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiOpenModelBN&lang=CS64)
+		///		sdaiOpenModelBN                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiOpenModelBN&lang=CS64)
 		///
 		///	This function opens the model on location fileName.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern int_t sdaiOpenModelBN(int_t repository, string fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern int_t sdaiOpenModelBN(int_t repository, string fileName, byte[] schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern int_t sdaiOpenModelBN(int_t repository, byte[] fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBN")]
 		public static extern int_t sdaiOpenModelBN(int_t repository, byte[] fileName, byte[] schemaName);
 
 		/// <summary>
-		///		sdaiOpenModelBNUnicode                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiOpenModelBNUnicode&lang=CS64)
+		///		sdaiOpenModelBNUnicode                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiOpenModelBNUnicode&lang=CS64)
 		///
 		///	This function opens the model on location fileName.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern int_t sdaiOpenModelBNUnicode(int_t repository, string fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern int_t sdaiOpenModelBNUnicode(int_t repository, string fileName, byte[] schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern int_t sdaiOpenModelBNUnicode(int_t repository, byte[] fileName, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiOpenModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiOpenModelBNUnicode")]
 		public static extern int_t sdaiOpenModelBNUnicode(int_t repository, byte[] fileName, byte[] schemaName);
 
 		/// <summary>
-		///		engiOpenModelByStream                                   (https://rdf.bg/stepdoc/index.html?topic=engiOpenModelByStream&lang=CS64)
+		///		engiOpenModelByStream                                   (https://rdf.bg/cis2doc/index.html?topic=engiOpenModelByStream&lang=CS64)
 		///
 		///	This function opens the model via a stream.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByStream")]
 		public static extern int_t engiOpenModelByStream(int_t repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "engiOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByStream")]
 		public static extern int_t engiOpenModelByStream(int_t repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName);
 
 		/// <summary>
-		///		engiOpenModelByArray                                    (https://rdf.bg/stepdoc/index.html?topic=engiOpenModelByArray&lang=CS64)
+		///		engiOpenModelByArray                                    (https://rdf.bg/cis2doc/index.html?topic=engiOpenModelByArray&lang=CS64)
 		///
 		///	This function opens the model via an array.
 		///	Attribute repository will be ignored, they are their because of backward compatibility.
 		///	A handle to the model will be returned, or 0 in case something went wrong.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiOpenModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByArray")]
 		public static extern int_t engiOpenModelByArray(int_t repository, byte[] content, int_t size, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "engiOpenModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiOpenModelByArray")]
 		public static extern int_t engiOpenModelByArray(int_t repository, byte[] content, int_t size, byte[] schemaName);
 
 		/// <summary>
-		///		sdaiSaveModelBN                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelBN&lang=CS64)
+		///		sdaiSaveModelBN                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelBN&lang=CS64)
 		///
 		///	This function saves the model (char file name).
 		///
@@ -861,14 +861,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBN")]
 		public static extern int_t sdaiSaveModelBN(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBN")]
 		public static extern int_t sdaiSaveModelBN(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		sdaiSaveModelBNUnicode                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelBNUnicode&lang=CS64)
+		///		sdaiSaveModelBNUnicode                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelBNUnicode&lang=CS64)
 		///
 		///	This function saves the model (wchar, i.e. Unicode file name).
 		///
@@ -876,14 +876,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBNUnicode")]
 		public static extern int_t sdaiSaveModelBNUnicode(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelBNUnicode")]
 		public static extern int_t sdaiSaveModelBNUnicode(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		engiSaveModelByStream                                   (https://rdf.bg/stepdoc/index.html?topic=engiSaveModelByStream&lang=CS64)
+		///		engiSaveModelByStream                                   (https://rdf.bg/cis2doc/index.html?topic=engiSaveModelByStream&lang=CS64)
 		///
 		///	This function saves the model as a stream.
 		///
@@ -891,11 +891,11 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - callback function not recognized
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiSaveModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveModelByStream")]
 		public static extern int_t engiSaveModelByStream(int_t model, [MarshalAs(UnmanagedType.FunctionPtr)] WriteCallBackFunction callback, int_t size);
 
 		/// <summary>
-		///		engiSaveModelByArray                                    (https://rdf.bg/stepdoc/index.html?topic=engiSaveModelByArray&lang=CS64)
+		///		engiSaveModelByArray                                    (https://rdf.bg/cis2doc/index.html?topic=engiSaveModelByArray&lang=CS64)
 		///
 		///	This function saves the model as an array.
 		///
@@ -903,11 +903,11 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - content or size could not be set
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiSaveModelByArray")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveModelByArray")]
 		public static extern int_t engiSaveModelByArray(int_t model, byte[] content, out int_t size);
 
 		/// <summary>
-		///		sdaiSaveModelAsXmlBN                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsXmlBN&lang=CS64)
+		///		sdaiSaveModelAsXmlBN                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsXmlBN&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC2x3's way of XML serialization (char file name).
 		///
@@ -915,14 +915,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBN")]
 		public static extern int_t sdaiSaveModelAsXmlBN(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBN")]
 		public static extern int_t sdaiSaveModelAsXmlBN(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		sdaiSaveModelAsXmlBNUnicode                             (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsXmlBNUnicode&lang=CS64)
+		///		sdaiSaveModelAsXmlBNUnicode                             (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsXmlBNUnicode&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC2x3's way of XML serialization (wchar, i.e. Unicode file name).
 		///
@@ -930,14 +930,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
 		public static extern int_t sdaiSaveModelAsXmlBNUnicode(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsXmlBNUnicode")]
 		public static extern int_t sdaiSaveModelAsXmlBNUnicode(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		sdaiSaveModelAsSimpleXmlBN                              (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsSimpleXmlBN&lang=CS64)
+		///		sdaiSaveModelAsSimpleXmlBN                              (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsSimpleXmlBN&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC4's way of XML serialization (char file name).
 		///
@@ -945,14 +945,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
 		public static extern int_t sdaiSaveModelAsSimpleXmlBN(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBN")]
 		public static extern int_t sdaiSaveModelAsSimpleXmlBN(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		sdaiSaveModelAsSimpleXmlBNUnicode                       (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsSimpleXmlBNUnicode&lang=CS64)
+		///		sdaiSaveModelAsSimpleXmlBNUnicode                       (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsSimpleXmlBNUnicode&lang=CS64)
 		///
 		///	This function saves the model as XML according to IFC4's way of XML serialization (wchar, i.e. Unicode file name).
 		///
@@ -960,14 +960,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
 		public static extern int_t sdaiSaveModelAsSimpleXmlBNUnicode(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsSimpleXmlBNUnicode")]
 		public static extern int_t sdaiSaveModelAsSimpleXmlBNUnicode(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		sdaiSaveModelAsJsonBN                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsJsonBN&lang=CS64)
+		///		sdaiSaveModelAsJsonBN                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsJsonBN&lang=CS64)
 		///
 		///	This function saves the model as JSON according to IFC4's way of JSON serialization (char file name).
 		///
@@ -975,14 +975,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsJsonBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBN")]
 		public static extern int_t sdaiSaveModelAsJsonBN(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsJsonBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBN")]
 		public static extern int_t sdaiSaveModelAsJsonBN(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		sdaiSaveModelAsJsonBNUnicode                            (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsJsonBNUnicode&lang=CS64)
+		///		sdaiSaveModelAsJsonBNUnicode                            (https://rdf.bg/cis2doc/index.html?topic=sdaiSaveModelAsJsonBNUnicode&lang=CS64)
 		///
 		///	This function saves the model as JSON according to IFC4's way of JSON serialization (wchar, i.e. Unicode file name).
 		///
@@ -990,14 +990,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
 		public static extern int_t sdaiSaveModelAsJsonBNUnicode(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiSaveModelAsJsonBNUnicode")]
 		public static extern int_t sdaiSaveModelAsJsonBNUnicode(int_t model, byte[] fileName);
 
 		/// <summary>
-		///		engiSaveSchemaBN                                        (https://rdf.bg/stepdoc/index.html?topic=engiSaveSchemaBN&lang=CS64)
+		///		engiSaveSchemaBN                                        (https://rdf.bg/cis2doc/index.html?topic=engiSaveSchemaBN&lang=CS64)
 		///
 		///	This function saves the schema.
 		///
@@ -1005,14 +1005,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiSaveSchemaBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBN")]
 		public static extern int_t engiSaveSchemaBN(int_t model, string filePath);
 
-		[DllImport(libstepengine, EntryPoint = "engiSaveSchemaBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBN")]
 		public static extern int_t engiSaveSchemaBN(int_t model, byte[] filePath);
 
 		/// <summary>
-		///		engiSaveSchemaBNUnicode                                 (https://rdf.bg/stepdoc/index.html?topic=engiSaveSchemaBNUnicode&lang=CS64)
+		///		engiSaveSchemaBNUnicode                                 (https://rdf.bg/cis2doc/index.html?topic=engiSaveSchemaBNUnicode&lang=CS64)
 		///
 		///	This function saves the schema (wchar, i.e. Unicode file name).
 		///
@@ -1020,14 +1020,14 @@ namespace RDF
 		///		1 - model is NULL or not recognized as a model handle
 		///		2 - file at path location cannot be created/overwritten
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiSaveSchemaBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBNUnicode")]
 		public static extern int_t engiSaveSchemaBNUnicode(int_t model, string filePath);
 
-		[DllImport(libstepengine, EntryPoint = "engiSaveSchemaBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "engiSaveSchemaBNUnicode")]
 		public static extern int_t engiSaveSchemaBNUnicode(int_t model, byte[] filePath);
 
 		/// <summary>
-		///		sdaiCloseModel                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiCloseModel&lang=CS64)
+		///		sdaiCloseModel                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiCloseModel&lang=CS64)
 		///
 		///	This function closes the model. After this call no instance handles will be available including all
 		///	handles referencing the geometry of this specific file, in default compilation the model itself will
@@ -1037,15 +1037,15 @@ namespace RDF
 		///	If the model is closed successfully the return value will be 0, in case of non-zero value:
 		///		1 - model is NULL or not recognized as a model handle
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCloseModel")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCloseModel")]
 		public static extern int_t sdaiCloseModel(int_t model);
 
 		/// <summary>
-		///		setPrecisionDoubleExport                                (https://rdf.bg/stepdoc/index.html?topic=setPrecisionDoubleExport&lang=CS64)
+		///		setPrecisionDoubleExport                                (https://rdf.bg/cis2doc/index.html?topic=setPrecisionDoubleExport&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setPrecisionDoubleExport")]
+		[DllImport(libcis2engine, EntryPoint = "setPrecisionDoubleExport")]
 		public static extern void setPrecisionDoubleExport(int_t model, int_t precisionCap, int_t precisionRound, [param: MarshalAs(UnmanagedType.U1)] bool clean);
 
 		//
@@ -1053,7 +1053,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		engiGetNextTypeDeclarationIterator                      (https://rdf.bg/stepdoc/index.html?topic=engiGetNextTypeDeclarationIterator&lang=CS64)
+		///		engiGetNextTypeDeclarationIterator                      (https://rdf.bg/cis2doc/index.html?topic=engiGetNextTypeDeclarationIterator&lang=CS64)
 		///
 		///	This call returns next iterator of EXPRESS schema declarations for entities and types.
 		///	If the input iterator is NULL it returns first iterator.
@@ -1061,33 +1061,33 @@ namespace RDF
 		///	The declaration can be ENTITY, TYPE ENUM, TYPE SELECT, or defined TYPE.
 		///	Use engiGetDeclarationFromIterator to access the further information.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetNextTypeDeclarationIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetNextTypeDeclarationIterator")]
 		public static extern int_t engiGetNextTypeDeclarationIterator(int_t model, int_t iterator);
 
 		/// <summary>
-		///		engiGetTypeDeclarationFromIterator                      (https://rdf.bg/stepdoc/index.html?topic=engiGetTypeDeclarationFromIterator&lang=CS64)
+		///		engiGetTypeDeclarationFromIterator                      (https://rdf.bg/cis2doc/index.html?topic=engiGetTypeDeclarationFromIterator&lang=CS64)
 		///
 		///	This call returns handle to the EXPRESS schema declaration from iterator.
 		///	The declaration can be ENTITY, TYPE ENUM, TYPE SELECT, or defined TYPE.
 		///	Use engiGetDeclarationType to access the further information.
 		///	Use engiGetNextTypeDeclarationIterator to iterate declarations.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetTypeDeclarationFromIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetTypeDeclarationFromIterator")]
 		public static extern int_t engiGetTypeDeclarationFromIterator(int_t model, int_t iterator);
 
 		/// <summary>
-		///		engiGetSchemaScriptDeclarationByIterator                (https://rdf.bg/stepdoc/index.html?topic=engiGetSchemaScriptDeclarationByIterator&lang=CS64)
+		///		engiGetSchemaScriptDeclarationByIterator                (https://rdf.bg/cis2doc/index.html?topic=engiGetSchemaScriptDeclarationByIterator&lang=CS64)
 		///
 		///	This call iterates EXPRESS schema declarations of FUNCTION, PROCEDURE or RULE.
 		///	If prev is NULL it returns first declaration of above kinds.
 		///	If prev is the last declaration it returns NULL.
 		///	Use engiGetDeclarationType to access the further information.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetSchemaScriptDeclarationByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetSchemaScriptDeclarationByIterator")]
 		public static extern int_t engiGetSchemaScriptDeclarationByIterator(int_t model, int_t prev);
 
 		/// <summary>
-		///		engiGetDeclarationType                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetDeclarationType&lang=CS64)
+		///		engiGetDeclarationType                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetDeclarationType&lang=CS64)
 		///
 		///	This call returns a type of the EXPRESS schema declarations from its handle.
 		///
@@ -1100,41 +1100,41 @@ namespace RDF
 		///
 		///	Use engiGetTypeDeclarationFromIterator or engiGetSchemaScriptDeclarationByIterator to obtain declaration handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetDeclarationType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetDeclarationType")]
 		public static extern enum_express_declaration engiGetDeclarationType(int_t declaration);
 
 		/// <summary>
-		///		engiGetEnumerationElement                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEnumerationElement&lang=CS64)
+		///		engiGetEnumerationElement                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEnumerationElement&lang=CS64)
 		///
 		///	This call returns a name of the enumeration element with the given index (zero based).
 		///	It returns NULL if the index out of range.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEnumerationElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEnumerationElement")]
 		public static extern IntPtr engiGetEnumerationElement(int_t enumeration, int_t index);
 
 		/// <summary>
-		///		engiGetSelectElement                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetSelectElement&lang=CS64)
+		///		engiGetSelectElement                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetSelectElement&lang=CS64)
 		///
 		///	This call returns a declaration handle of the select element with the given index (zero based).
 		///	It returns 0 if the index out of range.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetSelectElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetSelectElement")]
 		public static extern int_t engiGetSelectElement(int_t select, int_t index);
 
 		/// <summary>
-		///		engiGetDefinedType                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetDefinedType&lang=CS64)
+		///		engiGetDefinedType                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetDefinedType&lang=CS64)
 		///
 		///	This call returns a simple type for defined type handle and can inquire referenced type, if any.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetDefinedType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetDefinedType")]
 		public static extern enum_express_data_type engiGetDefinedType(int_t definedType, out int_t referencedDeclaration, out int_t aggregationDefinition);
 
 		/// <summary>
-		///		engiGetScriptText                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetScriptText&lang=CS64)
+		///		engiGetScriptText                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetScriptText&lang=CS64)
 		///
 		///	This call returns name and body text for entity local (where) rule, schema rule, function or procedure.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetScriptText")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetScriptText")]
 		public static extern void engiGetScriptText(int_t declaration, out IntPtr label, out IntPtr text);
 
 		public static void engiGetScriptText(int_t declaration, out string label, out string text)
@@ -1149,21 +1149,21 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiEvaluateScriptExpression                            (https://rdf.bg/stepdoc/index.html?topic=engiEvaluateScriptExpression&lang=CS64)
+		///		engiEvaluateScriptExpression                            (https://rdf.bg/cis2doc/index.html?topic=engiEvaluateScriptExpression&lang=CS64)
 		///
 		///	This function can evaluate EXPRESS expression for entity where rule or derived attribute,
 		///	valueType, value and return type work similary to sdaiGetAttr.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern int_t engiEvaluateScriptExpression(int_t model, int_t instance, int_t expression, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern int_t engiEvaluateScriptExpression(int_t model, int_t instance, int_t expression, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern int_t engiEvaluateScriptExpression(int_t model, int_t instance, int_t expression, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "engiEvaluateScriptExpression")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateScriptExpression")]
 		public static extern int_t engiEvaluateScriptExpression(int_t model, int_t instance, int_t expression, int_t valueType, out IntPtr value);
 
 		public static int_t engiEvaluateScriptExpression(int_t model, int_t instance, int_t expression, int_t valueType, out string value)
@@ -1184,77 +1184,77 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetEntity                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiGetEntity&lang=CS64)
+		///		sdaiGetEntity                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiGetEntity&lang=CS64)
 		///
 		///	This call retrieves a handle to an entity based on a given entity name.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntity")]
 		public static extern int_t sdaiGetEntity(int_t model, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntity")]
 		public static extern int_t sdaiGetEntity(int_t model, byte[] entityName);
 
 		/// <summary>
-		///		sdaiGetComplexEntity                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiGetComplexEntity&lang=CS64)
+		///		sdaiGetComplexEntity                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiGetComplexEntity&lang=CS64)
 		///
 		///	This call retrieves a handle to an entity composed of the supplied simple entity types.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetComplexEntity")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetComplexEntity")]
 		public static extern int_t sdaiGetComplexEntity(int_t model, int_t entityList);
 
 		/// <summary>
-		///		sdaiGetComplexEntityBN                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiGetComplexEntityBN&lang=CS64)
+		///		sdaiGetComplexEntityBN                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiGetComplexEntityBN&lang=CS64)
 		///
 		///	This call retrieves a handle to an entity composed of the supplied simple entity types.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetComplexEntityBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetComplexEntityBN")]
 		public static extern int_t sdaiGetComplexEntityBN(int_t model, int_t nameNumber, out IntPtr nameVector);
 
 		/// <summary>
-		///		engiGetEntityModel                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityModel&lang=CS64)
+		///		engiGetEntityModel                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityModel&lang=CS64)
 		///
 		///	This call retrieves a model based on a given entity handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityModel")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityModel")]
 		public static extern int_t engiGetEntityModel(int_t entity);
 
 		/// <summary>
-		///		engiGetEntityAttributePosition                          (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributePosition&lang=CS64)
+		///		engiGetEntityAttributePosition                          (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributePosition&lang=CS64)
 		///
 		///	Get a position in a step file record where the value of the attribute is stored for simple instance or for component of complex instance.
 		///	In case of complex entities 'entity' is a component of the complex entity.
 		///	The position is 0-based.
 		///	Returns -1 if the attribute has no slot to store value (inverse, pure derived or irrelevant attribute) or when 'entity' is a complex entity.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityAttributePosition")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributePosition")]
 		public static extern int_t engiGetEntityAttributePosition(int_t entity, int_t attribute, [param: MarshalAs(UnmanagedType.U1)] bool forSimpleInstance);
 
 		/// <summary>
-		///		engiGetEntityCount                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityCount&lang=CS64)
+		///		engiGetEntityCount                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityCount&lang=CS64)
 		///
 		///	Returns the total number of entities within the loaded schema.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityCount")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityCount")]
 		public static extern int_t engiGetEntityCount(int_t model);
 
 		/// <summary>
-		///		engiGetEntityElement                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityElement&lang=CS64)
+		///		engiGetEntityElement                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityElement&lang=CS64)
 		///
 		///	This call returns a specific entity based on an index, the index needs to be 0 or higher but lower then the number of entities in the loaded schema.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityElement")]
 		public static extern int_t engiGetEntityElement(int_t model, int_t index);
 
 		/// <summary>
-		///		sdaiGetEntityExtent                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetEntityExtent&lang=CS64)
+		///		sdaiGetEntityExtent                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetEntityExtent&lang=CS64)
 		///
 		///	This call retrieves an aggregation that contains all instances of the entity given.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetEntityExtent")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtent")]
 		public static extern int_t sdaiGetEntityExtent(int_t model, int_t entity);
 
 		/// <summary>
-		///		sdaiGetEntityExtentBN                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetEntityExtentBN&lang=CS64)
+		///		sdaiGetEntityExtentBN                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetEntityExtentBN&lang=CS64)
 		///
 		///	This call retrieves an aggregation that contains all instances of the entity given.
 		///
@@ -1267,26 +1267,26 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetEntityExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtentBN")]
 		public static extern int_t sdaiGetEntityExtentBN(int_t model, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetEntityExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetEntityExtentBN")]
 		public static extern int_t sdaiGetEntityExtentBN(int_t model, byte[] entityName);
 
 		/// <summary>
-		///		engiGetEntityNameEx                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNameEx&lang=CS64)
+		///		engiGetEntityNameEx                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNameEx&lang=CS64)
 		///
 		///	This call can be used to get the name of the given entity.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityNameEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNameEx")]
 		public static extern IntPtr engiGetEntityNameEx(int_t entity, int_t valueType, out IntPtr entityName, [param: MarshalAs(UnmanagedType.U1)] bool displayName);
 
 		/// <summary>
-		///		engiGetEntityName                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityName&lang=CS64)
+		///		engiGetEntityName                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityName&lang=CS64)
 		///
 		///	This call can be used to get the name of the given entity.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityName")]
 		public static extern IntPtr engiGetEntityName(int_t entity, int_t valueType, out IntPtr entityName);
 
 		public static string engiGetEntityName(int_t entity)
@@ -1297,67 +1297,67 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityNoAttributes                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoAttributes&lang=CS64)
+		///		engiGetEntityNoAttributes                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoAttributes&lang=CS64)
 		///
 		///	This call returns the number of arguments, this includes the arguments of its (nested) parents and inverse arguments.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityNoAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoAttributes")]
 		public static extern int_t engiGetEntityNoAttributes(int_t entity);
 
 		/// <summary>
-		///		engiGetEntityNoAttributesEx                             (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoAttributesEx&lang=CS64)
+		///		engiGetEntityNoAttributesEx                             (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoAttributesEx&lang=CS64)
 		///
 		///	This call returns the number of attributes, inclusion of parents and inverse depends on includeParent and includeInverse values.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityNoAttributesEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoAttributesEx")]
 		public static extern int_t engiGetEntityNoAttributesEx(int_t entity, [param: MarshalAs(UnmanagedType.U1)] bool includeParent, [param: MarshalAs(UnmanagedType.U1)] bool includeInverse);
 
 		/// <summary>
-		///		engiGetEntityParent                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityParent&lang=CS64)
+		///		engiGetEntityParent                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityParent&lang=CS64)
 		///
 		///	Returns the first parent entity, for example the parent of IfcObject is IfcObjectDefinition, of IfcObjectDefinition is IfcRoot and of IfcRoot is 0.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityParent")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityParent")]
 		public static extern int_t engiGetEntityParent(int_t entity);
 
 		/// <summary>
-		///		engiGetEntityNoParents                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoParents&lang=CS64)
+		///		engiGetEntityNoParents                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoParents&lang=CS64)
 		///
 		///	Returns number of parent entities.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityNoParents")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoParents")]
 		public static extern int_t engiGetEntityNoParents(int_t entity);
 
 		/// <summary>
-		///		engiGetEntityParentEx                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityParentEx&lang=CS64)
+		///		engiGetEntityParentEx                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityParentEx&lang=CS64)
 		///
 		///	Returns the N-th parent of entity or NULL if index exceeds number of parents.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityParentEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityParentEx")]
 		public static extern int_t engiGetEntityParentEx(int_t entity, int_t index);
 
 		/// <summary>
-		///		engiIsParentOf                                          (https://rdf.bg/stepdoc/index.html?topic=engiIsParentOf&lang=CS64)
+		///		engiIsParentOf                                          (https://rdf.bg/cis2doc/index.html?topic=engiIsParentOf&lang=CS64)
 		///
 		///	Checks if the entity is a supertype of another entity.
 		///	An entity is supertype of itself.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsParentOf")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsParentOf")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsParentOf(int_t superType, int_t subType);
 
 		/// <summary>
-		///		engiGetAttrDerived                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDerived&lang=CS64)
+		///		engiGetAttrDerived                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDerived&lang=CS64)
 		///
 		///	This function checks if the attribute is derived and returns a script to be used to calculate the value of the attribute.
 		///	If entity is NULL it checks declaration in defining entity (the most common supertype where the attribute is first declared), 
 		///	otherwise it also checks the actual redeclaration for specified entity. 
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDerived")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerived")]
 		public static extern int_t engiGetAttrDerived(int_t entity, int_t attribute);
 
 		/// <summary>
-		///		engiGetAttrDerivedBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDerivedBN&lang=CS64)
+		///		engiGetAttrDerivedBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDerivedBN&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is defined schema wise in the context of a certain entity.
 		///
@@ -1370,23 +1370,23 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDerivedBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerivedBN")]
 		public static extern int_t engiGetAttrDerivedBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDerivedBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDerivedBN")]
 		public static extern int_t engiGetAttrDerivedBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiIsAttrInverse                                       (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrInverse&lang=CS64)
+		///		engiIsAttrInverse                                       (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrInverse&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is an inverse relation
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverse")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrInverse(int_t attribute);
 
 		/// <summary>
-		///		engiIsAttrInverseBN                                     (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrInverseBN&lang=CS64)
+		///		engiIsAttrInverseBN                                     (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrInverseBN&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is an inverse relation.
 		///
@@ -1398,25 +1398,25 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverseBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrInverseBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrInverseBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrInverseBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiIsAttrOptional                                      (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrOptional&lang=CS64)
+		///		engiIsAttrOptional                                      (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrOptional&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is optional.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrOptional")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptional")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrOptional(int_t attribute);
 
 		/// <summary>
-		///		engiIsAttrOptionalBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrOptionalBN&lang=CS64)
+		///		engiIsAttrOptionalBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrOptionalBN&lang=CS64)
 		///
 		///	This call can be used to check if an attribute is optional.
 		///
@@ -1428,29 +1428,29 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptionalBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrOptionalBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrOptionalBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrOptionalBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiGetAttrRedeclarationByIterator                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrRedeclarationByIterator&lang=CS64)
+		///		engiGetAttrRedeclarationByIterator                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrRedeclarationByIterator&lang=CS64)
 		///
 		///	Iterates actual attribute redeclarations for given entity.
 		///	sdaiGetAttrDefinition and other functions returns the first definition in the most common supertype. This function allow to explore redeclarations by subtypes.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrRedeclarationByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrRedeclarationByIterator")]
 		public static extern int_t engiGetAttrRedeclarationByIterator(int_t entity, int_t attribute, int_t prevRedeclaration);
 
 		/// <summary>
-		///		engiGetAttrDomainName                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomainName&lang=CS64)
+		///		engiGetAttrDomainName                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomainName&lang=CS64)
 		///
 		///	This call can be used to get the domain of an attribute.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDomainName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainName")]
 		public static extern IntPtr engiGetAttrDomainName(int_t attribute, out IntPtr domainName);
 
 		public static string engiGetAttrDomainName(int_t attribute)
@@ -1464,7 +1464,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDomainNameBN                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomainNameBN&lang=CS64)
+		///		engiGetAttrDomainNameBN                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomainNameBN&lang=CS64)
 		///
 		///	This call can be used to get the domain of an attribute.
 		///
@@ -1477,10 +1477,10 @@ namespace RDF
 		///				domainName
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDomainNameBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainNameBN")]
 		public static extern IntPtr engiGetAttrDomainNameBN(int_t entity, string attributeName, out IntPtr domainName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDomainNameBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainNameBN")]
 		public static extern IntPtr engiGetAttrDomainNameBN(int_t entity, byte[] attributeName, out IntPtr domainName);
 
 		public static string engiGetAttrDomainNameBN(int_t entity, string attributeName)
@@ -1498,15 +1498,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiIsEntityAbstract                                    (https://rdf.bg/stepdoc/index.html?topic=engiIsEntityAbstract&lang=CS64)
+		///		engiIsEntityAbstract                                    (https://rdf.bg/cis2doc/index.html?topic=engiIsEntityAbstract&lang=CS64)
 		///
 		///	This call can be used to check if an entity is abstract.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsEntityAbstract")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstract")]
 		public static extern int_t engiIsEntityAbstract(int_t entity);
 
 		/// <summary>
-		///		engiIsEntityAbstractBN                                  (https://rdf.bg/stepdoc/index.html?topic=engiIsEntityAbstractBN&lang=CS64)
+		///		engiIsEntityAbstractBN                                  (https://rdf.bg/cis2doc/index.html?topic=engiIsEntityAbstractBN&lang=CS64)
 		///
 		///	This call can be used to check if an entity is abstract.
 		///
@@ -1518,18 +1518,18 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsEntityAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstractBN")]
 		public static extern int_t engiIsEntityAbstractBN(int_t model, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "engiIsEntityAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsEntityAbstractBN")]
 		public static extern int_t engiIsEntityAbstractBN(int_t model, byte[] entityName);
 
 		/// <summary>
-		///		engiGetEnumerationValue                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetEnumerationValue&lang=CS64)
+		///		engiGetEnumerationValue                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetEnumerationValue&lang=CS64)
 		///
 		///	Allows to retrieve enumeration values of an attribute by index.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEnumerationValue")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEnumerationValue")]
 		public static extern IntPtr engiGetEnumerationValue(int_t attribute, int_t index, int_t valueType, out IntPtr enumerationValue);
 
 		public static string engiGetEnumerationValue(int_t attribute, int_t index)
@@ -1540,7 +1540,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityAttributeByIterator                        (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeByIterator&lang=CS64)
+		///		engiGetEntityAttributeByIterator                        (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeByIterator&lang=CS64)
 		///
 		///	Iterates attribute definition of the entity.
 		///	Includes explicit, inverse and derived attributes defined by this or parent entities.
@@ -1548,26 +1548,26 @@ namespace RDF
 		///	Returns first attribute if prev is NULL.
 		///	Returns NULL when prev is the last attribute.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeByIterator")]
 		public static extern int_t engiGetEntityAttributeByIterator(int_t entity, int_t prev);
 
 		/// <summary>
-		///		engiGetAggregationDefinition                            (https://rdf.bg/stepdoc/index.html?topic=engiGetAggregationDefinition&lang=CS64)
+		///		engiGetAggregationDefinition                            (https://rdf.bg/cis2doc/index.html?topic=engiGetAggregationDefinition&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAggregationDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggregationDefinition")]
 		public static extern void engiGetAggregationDefinition(int_t aggregationDefinition, out enum_express_aggr aggregationType, out int_t cardinalityMin, out int_t cardinalityMax, [param: MarshalAs(UnmanagedType.U1)] out bool optional, [param: MarshalAs(UnmanagedType.U1)] out bool unique, out int_t nextAggregationLevel);
 
 		/// <summary>
-		///		engiGetEntityUniqueRuleByIterator                       (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityUniqueRuleByIterator&lang=CS64)
+		///		engiGetEntityUniqueRuleByIterator                       (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityUniqueRuleByIterator&lang=CS64)
 		///
 		///	Iterates unique rules of the entity.
 		///	Includes this but not parent entities.
 		///	Returns first rule if prev is NULL.
 		///	Returns NULL when prev is the last rule.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityUniqueRuleByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleByIterator")]
 		public static extern int_t engiGetEntityUniqueRuleByIterator(int_t entity, int_t prev, out IntPtr label);
 
 		public static int_t engiGetEntityUniqueRuleByIterator(int_t entity, int_t prev, out string label)
@@ -1581,16 +1581,16 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityUniqueRuleAttributeByIterator              (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityUniqueRuleAttributeByIterator&lang=CS64)
+		///		engiGetEntityUniqueRuleAttributeByIterator              (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityUniqueRuleAttributeByIterator&lang=CS64)
 		///
 		///	Iterates attributes of unique rule.
 		///	Returns first attribute name if prev is NULL.
 		///	Returns NULL when prev is the name of the last attribute.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
 		public static extern IntPtr engiGetEntityUniqueRuleAttributeByIterator(int_t rule, string prev, out IntPtr domain);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityUniqueRuleAttributeByIterator")]
 		public static extern IntPtr engiGetEntityUniqueRuleAttributeByIterator(int_t rule, byte[] prev, out IntPtr domain);
 
 		public static string engiGetEntityUniqueRuleAttributeByIterator(int_t rule, string prev, out string domain)
@@ -1606,7 +1606,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityWhereRuleByIterator                        (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityWhereRuleByIterator&lang=CS64)
+		///		engiGetEntityWhereRuleByIterator                        (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityWhereRuleByIterator&lang=CS64)
 		///
 		///	Iterates where rules of the entity or defined type.
 		///	Declaration can be ENTITY or DEFINED_TYPE.
@@ -1615,7 +1615,7 @@ namespace RDF
 		///	Returns NULL when prev is the last rule.
 		///	Use engiGetScriptText to get further information.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityWhereRuleByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityWhereRuleByIterator")]
 		public static extern int_t engiGetEntityWhereRuleByIterator(int_t declaration, int_t prev, out IntPtr label);
 
 		public static int_t engiGetEntityWhereRuleByIterator(int_t declaration, int_t prev, out string label)
@@ -1633,23 +1633,23 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		sdaiGetADBType                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBType&lang=CS64)
+		///		sdaiGetADBType                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBType&lang=CS64)
 		///
 		///	This call can be used to get the used type within this ADB type.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetADBType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBType")]
 		public static extern int_t sdaiGetADBType(int_t ADB);
 
 		/// <summary>
-		///		sdaiGetADBTypePath                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBTypePath&lang=CS64)
+		///		sdaiGetADBTypePath                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBTypePath&lang=CS64)
 		///
 		///	This call can be used to get the path of an ADB type.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBTypePath")]
 		public static extern IntPtr sdaiGetADBTypePath(int_t ADB, int_t typeNameNumber);
 
 		/// <summary>
-		///		sdaiGetADBValue                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBValue&lang=CS64)
+		///		sdaiGetADBValue                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBValue&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -1675,47 +1675,47 @@ namespace RDF
 		///	valueType				C/C++												C#
 		///
 		///	sdaiINTEGER				int_t val;											int_t val;
-		///							sdaiGetADBValue (ADB, sdaiINTEGER, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiINTEGER, out val);
+		///							sdaiGetADBValue (ADB, sdaiINTEGER, &val);			CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiINTEGER, out val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val;											double val;
-		///							sdaiGetADBValue (ADB, sdaiREAL, &val);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiREAL, out val);
+		///							sdaiGetADBValue (ADB, sdaiREAL, &val);				CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiREAL, out val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val;									bool val;
-		///							sdaiGetADBValue (ADB, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiBOOLEAN, out val);
+		///							sdaiGetADBValue (ADB, sdaiBOOLEAN, &val);			CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiBOOLEAN, out val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val;									string val;
-		///							sdaiGetADBValue (ADB, sdaiLOGICAL, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiLOGICAL, out val);
+		///							sdaiGetADBValue (ADB, sdaiLOGICAL, &val);			CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiLOGICAL, out val);
 		///
 		///	sdaiENUM				const TCHAR* val;									string val;
-		///							sdaiGetADBValue (ADB, sdaiENUM, &val);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiENUM, out val);
+		///							sdaiGetADBValue (ADB, sdaiENUM, &val);				CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiENUM, out val);
 		///
 		///	sdaiBINARY				const TCHAR* val;									string val;
-		///							sdaiGetADBValue (ADB, sdaiBINARY, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiBINARY, out val);
+		///							sdaiGetADBValue (ADB, sdaiBINARY, &val);			CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiBINARY, out val);
 		///
 		///	sdaiSTRING				const char* val;									string val;
-		///							sdaiGetADBValue (ADB, sdaiSTRING, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiSTRING, out val);
+		///							sdaiGetADBValue (ADB, sdaiSTRING, &val);			CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiSTRING, out val);
 		///
 		///	sdaiUNICODE				const wchar_t* val;									string val;
-		///							sdaiGetADBValue (ADB, sdaiUNICODE, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiUNICODE, out val);
+		///							sdaiGetADBValue (ADB, sdaiUNICODE, &val);			CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiUNICODE, out val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val;									string val;
-		///							sdaiGetADBValue (ADB, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiEXPRESSSTRING, out val);
+		///							sdaiGetADBValue (ADB, sdaiEXPRESSSTRING, &val);		CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiEXPRESSSTRING, out val);
 		///
 		///	sdaiINSTANCE			SdaiInstance val;									int_t val;
-		///							sdaiGetADBValue (ADB, sdaiINSTANCE, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiINSTANCE, out val);
+		///							sdaiGetADBValue (ADB, sdaiINSTANCE, &val);			CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiINSTANCE, out val);
 		///
 		///	sdaiAGGR				SdaiAggr aggr;										int_t aggr;
-		///							sdaiGetADBValue (ADB, sdaiAGGR, &aggr);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiAGGR, out aggr);
+		///							sdaiGetADBValue (ADB, sdaiAGGR, &aggr);				CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiAGGR, out aggr);
 		///
-		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();					int_t adb = STEPEngine.sdaiCreateEmptyADB();
-		///							sdaiGetADBValue (ADB, sdaiADB, adb);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiADB, adb);
+		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();					int_t adb = CIS2Engine.sdaiCreateEmptyADB();
+		///							sdaiGetADBValue (ADB, sdaiADB, adb);				CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiADB, adb);
 		///							...													...
-		///							sdaiDeleteADB (adb);	//	optional				STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional				CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///							SdaiADB adb = nullptr;								int_t adb = 0;	//	it is important to initialize
-		///							sdaiGetADBValue (ADB, sdaiADB, &adb);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiADB, out adb);
+		///							sdaiGetADBValue (ADB, sdaiADB, &adb);				CIS2Engine.sdaiGetADBValue (ADB, CIS2Engine.sdaiADB, out adb);
 		///							...													...
-		///							sdaiDeleteADB (adb);	//	optional				STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional				CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -1742,16 +1742,16 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern int_t sdaiGetADBValue(int_t ADB, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern int_t sdaiGetADBValue(int_t ADB, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern int_t sdaiGetADBValue(int_t ADB, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBValue")]
 		public static extern int_t sdaiGetADBValue(int_t ADB, int_t valueType, out IntPtr value);
 
 		public static int_t sdaiGetADBValue(int_t ADB, int_t valueType, out string value)
@@ -1772,7 +1772,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutADBValue                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiPutADBValue&lang=CS64)
+		///		sdaiPutADBValue                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiPutADBValue&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutADBValue, and it works similarly for all put-functions.
@@ -1785,45 +1785,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiPutADBValue (ADB, sdaiINTEGER, &val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiPutADBValue (ADB, sdaiINTEGER, &val);					CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiPutADBValue (ADB, sdaiREAL, &val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiREAL, ref val);
+		///							sdaiPutADBValue (ADB, sdaiREAL, &val);						CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiPutADBValue (ADB, sdaiBOOLEAN, &val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiPutADBValue (ADB, sdaiBOOLEAN, &val);					CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiPutADBValue (ADB, sdaiLOGICAL, val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiPutADBValue (ADB, sdaiLOGICAL, val);					CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiPutADBValue (ADB, sdaiENUM, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiENUM, val);
+		///							sdaiPutADBValue (ADB, sdaiENUM, val);						CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiPutADBValue (ADB, sdaiBINARY, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiBINARY, val);
+		///							sdaiPutADBValue (ADB, sdaiBINARY, val);						CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiPutADBValue (ADB, sdaiSTRING, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiSTRING, val);
+		///							sdaiPutADBValue (ADB, sdaiSTRING, val);						CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiPutADBValue (ADB, sdaiUNICODE, val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiUNICODE, val);
+		///							sdaiPutADBValue (ADB, sdaiUNICODE, val);					CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiPutADBValue (ADB, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiPutADBValue (ADB, sdaiEXPRESSSTRING, val);				CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiPutADBValue (ADB, sdaiINSTANCE, val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiPutADBValue (ADB, sdaiINSTANCE, val);					CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiPutADBValue (ADB, sdaiAGGR, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiPutADBValue (ADB, sdaiAGGR, val);						CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiPutADBValue (ADB, sdaiADB, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiPutADBValue (ADB, sdaiADB, val);						CIS2Engine.sdaiPutADBValue (ADB, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -1848,22 +1848,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void sdaiPutADBValue(int_t ADB, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void sdaiPutADBValue(int_t ADB, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void sdaiPutADBValue(int_t ADB, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void sdaiPutADBValue(int_t ADB, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void sdaiPutADBValue(int_t ADB, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBValue")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBValue")]
 		public static extern void sdaiPutADBValue(int_t ADB, int_t valueType, byte[] value);
 
 		public static void sdaiPutADBValue(int_t ADB, int_t valueType, string value)
@@ -1880,23 +1880,23 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateEmptyADB                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateEmptyADB&lang=CS64)
+		///		sdaiCreateEmptyADB                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateEmptyADB&lang=CS64)
 		///
 		///	Creates an empty ADB (Attribute Data Block).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateEmptyADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateEmptyADB")]
 		public static extern int_t sdaiCreateEmptyADB();
 
 		/// <summary>
-		///		sdaiDeleteADB                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteADB&lang=CS64)
+		///		sdaiDeleteADB                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteADB&lang=CS64)
 		///
 		///	Deletes an ADB (Attribute Data Block).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiDeleteADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteADB")]
 		public static extern void sdaiDeleteADB(int_t ADB);
 
 		/// <summary>
-		///		sdaiGetAggrByIndex                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrByIndex&lang=CS64)
+		///		sdaiGetAggrByIndex                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrByIndex&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -1922,47 +1922,47 @@ namespace RDF
 		///	valueType				C/C++																C#
 		///
 		///	sdaiINTEGER				int_t val;															int_t val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiINTEGER, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiINTEGER, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiINTEGER, &val);			CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiINTEGER, out val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val;															double val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiREAL, &val);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiREAL, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiREAL, &val);				CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiREAL, out val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val;													bool val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiBOOLEAN, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);			CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiBOOLEAN, out val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val;													string val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiLOGICAL, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiLOGICAL, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiLOGICAL, &val);			CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiLOGICAL, out val);
 		///
 		///	sdaiENUM				const TCHAR* val;													string val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiENUM, &val);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiENUM, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiENUM, &val);				CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiENUM, out val);
 		///
 		///	sdaiBINARY				const TCHAR* val;													string val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiBINARY, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiBINARY, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiBINARY, &val);			CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiBINARY, out val);
 		///
 		///	sdaiSTRING				const char* val;													string val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiSTRING, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiSTRING, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiSTRING, &val);			CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiSTRING, out val);
 		///
 		///	sdaiUNICODE				const wchar_t* val;													string val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiUNICODE, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiUNICODE, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiUNICODE, &val);			CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiUNICODE, out val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val;													string val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiEXPRESSSTRING, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, &val);		CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiEXPRESSSTRING, out val);
 		///
 		///	sdaiINSTANCE			SdaiInstance val;													int_t val;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiINSTANCE, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiINSTANCE, out val);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiINSTANCE, &val);			CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiINSTANCE, out val);
 		///
 		///	sdaiAGGR				SdaiAggr aggr;														int_t aggr;
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiAGGR, &aggr);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiAGGR, out aggr);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiAGGR, &aggr);				CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiAGGR, out aggr);
 		///
-		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = STEPEngine.sdaiCreateEmptyADB();
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiADB, adb);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiADB, adb);
+		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = CIS2Engine.sdaiCreateEmptyADB();
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiADB, adb);				CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiADB, adb);
 		///							...																	...
-		///							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional								CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///							SdaiADB adb = nullptr;												int_t adb = 0;	//	it is important to initialize
-		///							sdaiGetAggrByIndex (aggregate, index, sdaiADB, &adb);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiADB, out adb);
+		///							sdaiGetAggrByIndex (aggregate, index, sdaiADB, &adb);				CIS2Engine.sdaiGetAggrByIndex (aggregate, index, CIS2Engine.sdaiADB, out adb);
 		///							...																	...
-		///							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional								CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -1989,16 +1989,16 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern int_t sdaiGetAggrByIndex(int_t aggregate, int_t index, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern int_t sdaiGetAggrByIndex(int_t aggregate, int_t index, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern int_t sdaiGetAggrByIndex(int_t aggregate, int_t index, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIndex")]
 		public static extern int_t sdaiGetAggrByIndex(int_t aggregate, int_t index, int_t valueType, out IntPtr value);
 
 		public static int_t sdaiGetAggrByIndex(int_t aggregate, int_t index, int_t valueType, out string value)
@@ -2019,7 +2019,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutAggrByIndex                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAggrByIndex&lang=CS64)
+		///		sdaiPutAggrByIndex                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAggrByIndex&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAggrByIndex, and it works similarly for all put-functions.
@@ -2032,45 +2032,45 @@ namespace RDF
 		///	valueType				C/C++															C#
 		///
 		///	sdaiINTEGER				int_t val = 123;												int_t val = 123;
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiINTEGER, &val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiINTEGER, &val);		CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;											double val = 123.456;
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiREAL, &val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiREAL, ref val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiREAL, &val);			CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;										bool val = true;
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);		CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";											string val = "U";
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiLOGICAL, val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiLOGICAL, val);		CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";								string val = "NOTDEFINED";
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiENUM, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiENUM, val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiENUM, val);			CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";								string val = "0123456ABC";
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiBINARY, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiBINARY, val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiBINARY, val);			CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";							string val = "My Simple String";
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiSTRING, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiSTRING, val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiSTRING, val);			CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";						string val = "Any Unicode String";
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiUNICODE, val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiUNICODE, val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiUNICODE, val);		CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";		string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiINSTANCE, val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiINSTANCE, val);		CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);						int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);							STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiAGGR, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);							CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiAGGR, val);			CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;										int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiPutAggrByIndex (aggregate, index, sdaiADB, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiPutAggrByIndex (aggregate, index, sdaiADB, val);			CIS2Engine.sdaiPutAggrByIndex (aggregate, index, CIS2Engine.sdaiADB, val);	
 		///							...																...
-		///							sdaiDeleteADB (val);	//	optional							STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional							CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -2095,22 +2095,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void sdaiPutAggrByIndex(int_t aggregate, int_t index, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void sdaiPutAggrByIndex(int_t aggregate, int_t index, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void sdaiPutAggrByIndex(int_t aggregate, int_t index, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void sdaiPutAggrByIndex(int_t aggregate, int_t index, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void sdaiPutAggrByIndex(int_t aggregate, int_t index, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIndex")]
 		public static extern void sdaiPutAggrByIndex(int_t aggregate, int_t index, int_t valueType, byte[] value);
 
 		public static void sdaiPutAggrByIndex(int_t aggregate, int_t index, int_t valueType, string value)
@@ -2127,23 +2127,23 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAggrType                                         (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrType&lang=CS64)
+		///		engiGetAggrType                                         (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrType&lang=CS64)
 		///
 		///	This call returns the type used within an aggregation according to the instance (independent of the schema definition)
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrType")]
 		public static extern void engiGetAggrType(int_t aggregate, out int_t aggregateType);
 
 		/// <summary>
-		///		engiGetAggrTypex                                        (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrTypex&lang=CS64)
+		///		engiGetAggrTypex                                        (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrTypex&lang=CS64)
 		///
 		///	This call returns the type used within an aggregation according to the instance (independent of the schema definition)
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrTypex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrTypex")]
 		public static extern void engiGetAggrTypex(int_t aggregate, out int_t aggregateType);
 
 		/// <summary>
-		///		sdaiGetAttr                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttr&lang=CS64)
+		///		sdaiGetAttr                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttr&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -2169,47 +2169,47 @@ namespace RDF
 		///	valueType				C/C++															C#
 		///
 		///	sdaiINTEGER				int_t val;														int_t val;
-		///							sdaiGetAttr (instance, attribute, sdaiINTEGER, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiINTEGER, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiINTEGER, &val);			CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiINTEGER, out val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val;														double val;
-		///							sdaiGetAttr (instance, attribute, sdaiREAL, &val);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiREAL, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiREAL, &val);				CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiREAL, out val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val;												bool val;
-		///							sdaiGetAttr (instance, attribute, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiBOOLEAN, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiBOOLEAN, &val);			CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiBOOLEAN, out val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val;												string val;
-		///							sdaiGetAttr (instance, attribute, sdaiLOGICAL, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiLOGICAL, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiLOGICAL, &val);			CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiLOGICAL, out val);
 		///
 		///	sdaiENUM				const TCHAR* val;												string val;
-		///							sdaiGetAttr (instance, attribute, sdaiENUM, &val);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiENUM, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiENUM, &val);				CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiENUM, out val);
 		///
 		///	sdaiBINARY				const TCHAR* val;												string val;
-		///							sdaiGetAttr (instance, attribute, sdaiBINARY, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiBINARY, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiBINARY, &val);			CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiBINARY, out val);
 		///
 		///	sdaiSTRING				const char* val;												string val;
-		///							sdaiGetAttr (instance, attribute, sdaiSTRING, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiSTRING, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiSTRING, &val);			CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiSTRING, out val);
 		///
 		///	sdaiUNICODE				const wchar_t* val;												string val;
-		///							sdaiGetAttr (instance, attribute, sdaiUNICODE, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiUNICODE, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiUNICODE, &val);			CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiUNICODE, out val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val;												string val;
-		///							sdaiGetAttr (instance, attribute, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiEXPRESSSTRING, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiEXPRESSSTRING, &val);		CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiEXPRESSSTRING, out val);
 		///
 		///	sdaiINSTANCE			SdaiInstance val;												int_t val;
-		///							sdaiGetAttr (instance, attribute, sdaiINSTANCE, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiINSTANCE, out val);
+		///							sdaiGetAttr (instance, attribute, sdaiINSTANCE, &val);			CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiINSTANCE, out val);
 		///
 		///	sdaiAGGR				SdaiAggr aggr;													int_t aggr;
-		///							sdaiGetAttr (instance, attribute, sdaiAGGR, &aggr);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiAGGR, out aggr);
+		///							sdaiGetAttr (instance, attribute, sdaiAGGR, &aggr);				CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiAGGR, out aggr);
 		///
-		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = STEPEngine.sdaiCreateEmptyADB();
-		///							sdaiGetAttr (instance, attribute, sdaiADB, adb);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiADB, adb);
+		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = CIS2Engine.sdaiCreateEmptyADB();
+		///							sdaiGetAttr (instance, attribute, sdaiADB, adb);				CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiADB, adb);
 		///							...																...
-		///							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional							CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///							SdaiADB adb = nullptr;											int_t adb = 0;	//	it is important to initialize
-		///							sdaiGetAttr (instance, attribute, sdaiADB, &adb);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiADB, out adb);
+		///							sdaiGetAttr (instance, attribute, sdaiADB, &adb);				CIS2Engine.sdaiGetAttr (instance, attribute, CIS2Engine.sdaiADB, out adb);
 		///							...																...
-		///							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional							CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -2236,16 +2236,16 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern int_t sdaiGetAttr(int_t instance, int_t attribute, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern int_t sdaiGetAttr(int_t instance, int_t attribute, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern int_t sdaiGetAttr(int_t instance, int_t attribute, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttr")]
 		public static extern int_t sdaiGetAttr(int_t instance, int_t attribute, int_t valueType, out IntPtr value);
 
 		public static int_t sdaiGetAttr(int_t instance, int_t attribute, int_t valueType, out string value)
@@ -2266,7 +2266,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAttrBN                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttrBN&lang=CS64)
+		///		sdaiGetAttrBN                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttrBN&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -2292,47 +2292,47 @@ namespace RDF
 		///	valueType				C/C++																C#
 		///
 		///	sdaiINTEGER				int_t val;															int_t val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiINTEGER, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiINTEGER, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiINTEGER, &val);			CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiINTEGER, out val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val;															double val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiREAL, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiREAL, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiREAL, &val);				CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiREAL, out val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val;													bool val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiBOOLEAN, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiBOOLEAN, &val);			CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiBOOLEAN, out val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val;													string val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiLOGICAL, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiLOGICAL, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiLOGICAL, &val);			CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiLOGICAL, out val);
 		///
 		///	sdaiENUM				const TCHAR* val;													string val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiENUM, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiENUM, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiENUM, &val);				CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiENUM, out val);
 		///
 		///	sdaiBINARY				const TCHAR* val;													string val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiBINARY, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiBINARY, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiBINARY, &val);				CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiBINARY, out val);
 		///
 		///	sdaiSTRING				const char* val;													string val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiSTRING, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiSTRING, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiSTRING, &val);				CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiSTRING, out val);
 		///
 		///	sdaiUNICODE				const wchar_t* val;													string val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiUNICODE, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiUNICODE, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiUNICODE, &val);			CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiUNICODE, out val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val;													string val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiEXPRESSSTRING, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiEXPRESSSTRING, &val);		CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiEXPRESSSTRING, out val);
 		///
 		///	sdaiINSTANCE			SdaiInstance val;													int_t val;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiINSTANCE, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiINSTANCE, out val);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiINSTANCE, &val);			CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiINSTANCE, out val);
 		///
 		///	sdaiAGGR				SdaiAggr aggr;														int_t aggr;
-		///							sdaiGetAttrBN (instance, "attrName", sdaiAGGR, &aggr);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiAGGR, out aggr);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiAGGR, &aggr);				CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiAGGR, out aggr);
 		///
-		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = STEPEngine.sdaiCreateEmptyADB();
-		///							sdaiGetAttrBN (instance, "attrName", sdaiADB, adb);					STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiADB, adb);
+		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = CIS2Engine.sdaiCreateEmptyADB();
+		///							sdaiGetAttrBN (instance, "attrName", sdaiADB, adb);					CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiADB, adb);
 		///							...																	...
-		///							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional								CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///							SdaiADB adb = nullptr;												int_t adb = 0;	//	it is important to initialize
-		///							sdaiGetAttrBN (instance, "attrName", sdaiADB, &adb);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiADB, out adb);
+		///							sdaiGetAttrBN (instance, "attrName", sdaiADB, &adb);				CIS2Engine.sdaiGetAttrBN (instance, "attrName", CIS2Engine.sdaiADB, out adb);
 		///							...																	...
-		///							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional								CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -2372,28 +2372,28 @@ namespace RDF
 		///				value
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, string attributeName, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, string attributeName, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, string attributeName, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, string attributeName, int_t valueType, out IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, byte[] attributeName, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, byte[] attributeName, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, byte[] attributeName, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBN")]
 		public static extern int_t sdaiGetAttrBN(int_t instance, byte[] attributeName, int_t valueType, out IntPtr value);
 
 		public static int_t sdaiGetAttrBN(int_t instance, string attributeName, int_t valueType, out string value)
@@ -2414,18 +2414,18 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAttrBNUnicode                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttrBNUnicode&lang=CS64)
+		///		sdaiGetAttrBNUnicode                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttrBNUnicode&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBNUnicode")]
 		public static extern int_t sdaiGetAttrBNUnicode(int_t instance, string attributeName, byte[] buffer, int_t bufferLength);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrBNUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrBNUnicode")]
 		public static extern int_t sdaiGetAttrBNUnicode(int_t instance, byte[] attributeName, byte[] buffer, int_t bufferLength);
 
 		/// <summary>
-		///		sdaiGetStringAttrBN                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetStringAttrBN&lang=CS64)
+		///		sdaiGetStringAttrBN                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetStringAttrBN&lang=CS64)
 		///
 		///	This function is a specific version of sdaiGetAttrBN(..), where the valueType is sdaiSTRING.
 		///	This call can be useful in case of specific programming languages that cannot map towards sdaiGetAttrBN(..) directly,
@@ -2446,14 +2446,14 @@ namespace RDF
 		///			);
 		///		return	rValue;
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetStringAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetStringAttrBN")]
 		public static extern IntPtr sdaiGetStringAttrBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetStringAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetStringAttrBN")]
 		public static extern IntPtr sdaiGetStringAttrBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		sdaiGetInstanceAttrBN                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetInstanceAttrBN&lang=CS64)
+		///		sdaiGetInstanceAttrBN                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetInstanceAttrBN&lang=CS64)
 		///
 		///	This function is a specific version of sdaiGetAttrBN(..), where the valueType is sdaiINSTANCE.
 		///	This call can be useful in case of specific programming languages that cannot map towards sdaiGetAttrBN(..) directly,
@@ -2474,14 +2474,14 @@ namespace RDF
 		///			);
 		///		return	inst;
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetInstanceAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceAttrBN")]
 		public static extern int_t sdaiGetInstanceAttrBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetInstanceAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceAttrBN")]
 		public static extern int_t sdaiGetInstanceAttrBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		sdaiGetAggregationAttrBN                                (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggregationAttrBN&lang=CS64)
+		///		sdaiGetAggregationAttrBN                                (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggregationAttrBN&lang=CS64)
 		///
 		///	This function is a specific version of sdaiGetAttrBN(..), where the valueType is sdaiAGGR.
 		///	This call can be useful in case of specific programming languages that cannot map towards sdaiGetAttrBN(..) directly,
@@ -2502,31 +2502,31 @@ namespace RDF
 		///			);
 		///		return	aggr;
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggregationAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggregationAttrBN")]
 		public static extern int_t sdaiGetAggregationAttrBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggregationAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggregationAttrBN")]
 		public static extern int_t sdaiGetAggregationAttrBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		sdaiGetAttrDefinition                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttrDefinition&lang=CS64)
+		///		sdaiGetAttrDefinition                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAttrDefinition&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrDefinition")]
 		public static extern int_t sdaiGetAttrDefinition(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAttrDefinition")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAttrDefinition")]
 		public static extern int_t sdaiGetAttrDefinition(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiGetAttrTraits                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrTraits&lang=CS64)
+		///		engiGetAttrTraits                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrTraits&lang=CS64)
 		///
 		///	The function returns information how the attribute is declared in the schema.
 		///	'attribute' may by a base declaration received by sdaiGetAttrDefinition, engiGetEntityAttributeByIterator, etc. or redeclaration by engiGetAttrRedeclarationByIterator.
 		///	'definingEntity' is the entity which declares or re-decelerates the attribute.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrTraits")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTraits")]
 		public static extern void engiGetAttrTraits(int_t attribute, out IntPtr name, out int_t definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out int_t domainEntity, out int_t aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional);
 
 		public static void engiGetAttrTraits(int_t attribute, out string name, out int_t definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out int_t domainEntity, out int_t aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional)
@@ -2537,11 +2537,11 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrName                                         (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrName&lang=CS64)
+		///		engiGetAttrName                                         (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrName&lang=CS64)
 		///
 		///	This call can be used to get the name of the given attribute.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrName")]
 		public static extern IntPtr engiGetAttrNamePtr(int_t attribute, int_t valueType, out IntPtr attributeName);
 
 		public static string engiGetAttrName(int_t attribute, int_t valueType, out IntPtr attributeName)
@@ -2558,69 +2558,69 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrDefiningEntity                               (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDefiningEntity&lang=CS64)
+		///		engiGetAttrDefiningEntity                               (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDefiningEntity&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDefiningEntity")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDefiningEntity")]
 		public static extern int_t engiGetAttrDefiningEntity(int_t attribute);
 
 		/// <summary>
-		///		engiIsAttrExplicit                                      (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrExplicit&lang=CS64)
+		///		engiIsAttrExplicit                                      (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrExplicit&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrExplicit")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicit")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrExplicit(int_t attribute);
 
 		/// <summary>
-		///		engiIsAttrExplicitBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrExplicitBN&lang=CS64)
+		///		engiIsAttrExplicitBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiIsAttrExplicitBN&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrExplicitBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicitBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrExplicitBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiIsAttrExplicitBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsAttrExplicitBN")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsAttrExplicitBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		sdaiGetInstanceModel                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiGetInstanceModel&lang=CS64)
+		///		sdaiGetInstanceModel                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiGetInstanceModel&lang=CS64)
 		///
 		///	Returns the model based on an instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetInstanceModel")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceModel")]
 		public static extern int_t sdaiGetInstanceModel(int_t instance);
 
 		/// <summary>
-		///		sdaiGetInstanceType                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetInstanceType&lang=CS64)
+		///		sdaiGetInstanceType                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetInstanceType&lang=CS64)
 		///
 		///	Returns the entity based on an instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetInstanceType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetInstanceType")]
 		public static extern int_t sdaiGetInstanceType(int_t instance);
 
 		/// <summary>
-		///		sdaiGetMemberCount                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiGetMemberCount&lang=CS64)
+		///		sdaiGetMemberCount                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiGetMemberCount&lang=CS64)
 		///
 		///	Returns the number of elements within an aggregation.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetMemberCount")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetMemberCount")]
 		public static extern int_t sdaiGetMemberCount(int_t aggregate);
 
 		/// <summary>
-		///		sdaiIsKindOf                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiIsKindOf&lang=CS64)
+		///		sdaiIsKindOf                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiIsKindOf&lang=CS64)
 		///
 		///	This call checks if an instance is a type of a certain given entity.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiIsKindOf")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOf")]
 		public static extern int_t sdaiIsKindOf(int_t instance, int_t entity);
 
 		/// <summary>
-		///		sdaiIsKindOfBN                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiIsKindOfBN&lang=CS64)
+		///		sdaiIsKindOfBN                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiIsKindOfBN&lang=CS64)
 		///
 		///	This call checks if an instance is a type of a certain given entity.
 		///
@@ -2636,14 +2636,14 @@ namespace RDF
 		///						entityName
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiIsKindOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOfBN")]
 		public static extern int_t sdaiIsKindOfBN(int_t instance, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiIsKindOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsKindOfBN")]
 		public static extern int_t sdaiIsKindOfBN(int_t instance, byte[] entityName);
 
 		/// <summary>
-		///		engiGetAttrType                                         (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrType&lang=CS64)
+		///		engiGetAttrType                                         (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrType&lang=CS64)
 		///
 		///	Returns primitive SDAI data type for the attribute according to schema, e.g. sdaiINTEGER
 		///
@@ -2657,11 +2657,11 @@ namespace RDF
 		///
 		///	It works for explicit and inverse attributes
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrType")]
 		public static extern int_t engiGetAttrType(int_t attribute);
 
 		/// <summary>
-		///		engiGetAttrTypeBN                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrTypeBN&lang=CS64)
+		///		engiGetAttrTypeBN                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrTypeBN&lang=CS64)
 		///
 		///	Combines sdaiGetAttrDefinition and engiGetAttrType.
 		///
@@ -2673,41 +2673,41 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeBN")]
 		public static extern int_t engiGetAttrTypeBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeBN")]
 		public static extern int_t engiGetAttrTypeBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiGetExpressAttrType                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetExpressAttrType&lang=CS64)
+		///		engiGetExpressAttrType                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetExpressAttrType&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetExpressAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetExpressAttrType")]
 		public static extern enum_express_data_type engiGetExpressAttrType(int_t attribute);
 
 		/// <summary>
-		///		engiGetAttrAggregation                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrAggregation&lang=CS64)
+		///		engiGetAttrAggregation                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrAggregation&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrAggregation")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrAggregation")]
 		public static extern int_t engiGetAttrAggregation(int_t attribute);
 
 		/// <summary>
-		///		engiGetInstanceAttrType                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceAttrType&lang=CS64)
+		///		engiGetInstanceAttrType                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceAttrType&lang=CS64)
 		///
 		///	Returns SDAI type for actual data stored in the instance for the attribute,
 		///	compare with engiGetAttrType that returns type according to schema.
 		///	It may be primitive type, sdaiAGGR or sdaiADB.
 		///	Returns 0 for $ and *.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetInstanceAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrType")]
 		public static extern int_t engiGetInstanceAttrType(int_t instance, int_t attribute);
 
 		/// <summary>
-		///		engiGetInstanceAttrTypeBN                               (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceAttrTypeBN&lang=CS64)
+		///		engiGetInstanceAttrTypeBN                               (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceAttrTypeBN&lang=CS64)
 		///
 		///	Combines sdaiGetAttrDefinition and engiGetInstanceAttrType.
 		///
@@ -2722,22 +2722,22 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetInstanceAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrTypeBN")]
 		public static extern int_t engiGetInstanceAttrTypeBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetInstanceAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceAttrTypeBN")]
 		public static extern int_t engiGetInstanceAttrTypeBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		sdaiIsInstanceOf                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiIsInstanceOf&lang=CS64)
+		///		sdaiIsInstanceOf                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiIsInstanceOf&lang=CS64)
 		///
 		///	This call checks if an instance is an exact instance of a given entity.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiIsInstanceOf")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOf")]
 		public static extern int_t sdaiIsInstanceOf(int_t instance, int_t entity);
 
 		/// <summary>
-		///		sdaiIsInstanceOfBN                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiIsInstanceOfBN&lang=CS64)
+		///		sdaiIsInstanceOfBN                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiIsInstanceOfBN&lang=CS64)
 		///
 		///	This call checks if an instance is an exact instance of a given entity.
 		///
@@ -2754,31 +2754,31 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiIsInstanceOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOfBN")]
 		public static extern int_t sdaiIsInstanceOfBN(int_t instance, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiIsInstanceOfBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsInstanceOfBN")]
 		public static extern int_t sdaiIsInstanceOfBN(int_t instance, byte[] entityName);
 
 		/// <summary>
-		///		sdaiIsEqual                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiIsEqual&lang=CS64)
+		///		sdaiIsEqual                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiIsEqual&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiIsEqual")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsEqual")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiIsEqual(int_t instanceI, int_t instanceII);
 
 		/// <summary>
-		///		sdaiValidateAttribute                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiValidateAttribute&lang=CS64)
+		///		sdaiValidateAttribute                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiValidateAttribute&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiValidateAttribute")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttribute")]
 		public static extern int_t sdaiValidateAttribute(int_t instance, int_t attribute);
 
 		/// <summary>
-		///		sdaiValidateAttributeBN                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiValidateAttributeBN&lang=CS64)
+		///		sdaiValidateAttributeBN                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiValidateAttributeBN&lang=CS64)
 		///
 		///	Technically it will transform into the following call
 		///		sdaiValidateAttribute(
@@ -2791,56 +2791,56 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiValidateAttributeBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttributeBN")]
 		public static extern int_t sdaiValidateAttributeBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiValidateAttributeBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateAttributeBN")]
 		public static extern int_t sdaiValidateAttributeBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		engiGetInstanceClassInfo                                (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceClassInfo&lang=CS64)
+		///		engiGetInstanceClassInfo                                (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceClassInfo&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetInstanceClassInfo")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceClassInfo")]
 		public static extern IntPtr engiGetInstanceClassInfo(int_t instance);
 
 		/// <summary>
-		///		engiGetInstanceClassInfoUC                              (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceClassInfoUC&lang=CS64)
+		///		engiGetInstanceClassInfoUC                              (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceClassInfoUC&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetInstanceClassInfoUC")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceClassInfoUC")]
 		public static extern IntPtr engiGetInstanceClassInfoUC(int_t instance);
 
 		/// <summary>
-		///		engiGetInstanceMetaInfo                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceMetaInfo&lang=CS64)
+		///		engiGetInstanceMetaInfo                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceMetaInfo&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetInstanceMetaInfo")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceMetaInfo")]
 		public static extern int_t engiGetInstanceMetaInfo(int_t instance, out int_t localId, out IntPtr entityName, out IntPtr entityNameUC);
 
 		/// <summary>
-		///		sdaiFindInstanceUsers                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiFindInstanceUsers&lang=CS64)
+		///		sdaiFindInstanceUsers                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiFindInstanceUsers&lang=CS64)
 		///
 		///	The function returns the identifiers of all the entity instances in the defined domain
 		///	that reference the specified entity instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiFindInstanceUsers")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsers")]
 		public static extern int_t sdaiFindInstanceUsers(int_t instance, int_t domain, int_t resultList);
 
 		/// <summary>
-		///		sdaiFindInstanceUsedIn                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiFindInstanceUsedIn&lang=CS64)
+		///		sdaiFindInstanceUsedIn                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiFindInstanceUsedIn&lang=CS64)
 		///
 		///	The function returns the identifiers of all the entity instances in the defined domain
 		///	that reference the specified entity instance by the specified attribute (role).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiFindInstanceUsedIn")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedIn")]
 		public static extern int_t sdaiFindInstanceUsedIn(int_t instance, int_t role, int_t domain, int_t resultList);
 
 		/// <summary>
-		///		sdaiFindInstanceUsedInBN                                (https://rdf.bg/stepdoc/index.html?topic=sdaiFindInstanceUsedInBN&lang=CS64)
+		///		sdaiFindInstanceUsedInBN                                (https://rdf.bg/cis2doc/index.html?topic=sdaiFindInstanceUsedInBN&lang=CS64)
 		///
 		///	The function returns the identifiers of all the entity instances in the defined domain
 		///	that reference the specified entity instance by the specified attribute (with roleName).
@@ -2858,10 +2858,10 @@ namespace RDF
 		///				resultList
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiFindInstanceUsedInBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedInBN")]
 		public static extern int_t sdaiFindInstanceUsedInBN(int_t instance, string roleName, int_t domain, int_t resultList);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiFindInstanceUsedInBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiFindInstanceUsedInBN")]
 		public static extern int_t sdaiFindInstanceUsedInBN(int_t instance, byte[] roleName, int_t domain, int_t resultList);
 
 		//
@@ -2869,7 +2869,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		sdaiPrepend                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiPrepend&lang=CS64)
+		///		sdaiPrepend                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiPrepend&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPrepend, and it works similarly for all put-functions.
@@ -2882,45 +2882,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiPrepend (aggregate, sdaiINTEGER, &val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiPrepend (aggregate, sdaiINTEGER, &val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiPrepend (aggregate, sdaiREAL, &val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiREAL, ref val);
+		///							sdaiPrepend (aggregate, sdaiREAL, &val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiPrepend (aggregate, sdaiBOOLEAN, &val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiPrepend (aggregate, sdaiBOOLEAN, &val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiPrepend (aggregate, sdaiLOGICAL, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiPrepend (aggregate, sdaiLOGICAL, val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiPrepend (aggregate, sdaiENUM, val);						STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiENUM, val);
+		///							sdaiPrepend (aggregate, sdaiENUM, val);						CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiPrepend (aggregate, sdaiBINARY, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiBINARY, val);
+		///							sdaiPrepend (aggregate, sdaiBINARY, val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiPrepend (aggregate, sdaiSTRING, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiSTRING, val);
+		///							sdaiPrepend (aggregate, sdaiSTRING, val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiPrepend (aggregate, sdaiUNICODE, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiUNICODE, val);
+		///							sdaiPrepend (aggregate, sdaiUNICODE, val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiPrepend (aggregate, sdaiEXPRESSSTRING, val);			STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiPrepend (aggregate, sdaiEXPRESSSTRING, val);			CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiPrepend (aggregate, sdaiINSTANCE, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiPrepend (aggregate, sdaiINSTANCE, val);					CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiPrepend (aggregate, sdaiAGGR, val);						STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiPrepend (aggregate, sdaiAGGR, val);						CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiPrepend (aggregate, sdaiADB, val);						STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiPrepend (aggregate, sdaiADB, val);						CIS2Engine.sdaiPrepend (aggregate, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -2945,22 +2945,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void sdaiPrepend(int_t aggregate, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void sdaiPrepend(int_t aggregate, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void sdaiPrepend(int_t aggregate, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void sdaiPrepend(int_t aggregate, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void sdaiPrepend(int_t aggregate, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPrepend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrepend")]
 		public static extern void sdaiPrepend(int_t aggregate, int_t valueType, byte[] value);
 
 		public static void sdaiPrepend(int_t aggregate, int_t valueType, string value)
@@ -2977,7 +2977,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiAppend                                              (https://rdf.bg/stepdoc/index.html?topic=sdaiAppend&lang=CS64)
+		///		sdaiAppend                                              (https://rdf.bg/cis2doc/index.html?topic=sdaiAppend&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiAppend, and it works similarly for all put-functions.
@@ -2990,45 +2990,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiAppend (aggregate, sdaiINTEGER, &val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiAppend (aggregate, sdaiINTEGER, &val);					CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiAppend (aggregate, sdaiREAL, &val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiREAL, ref val);
+		///							sdaiAppend (aggregate, sdaiREAL, &val);						CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiAppend (aggregate, sdaiBOOLEAN, &val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiAppend (aggregate, sdaiBOOLEAN, &val);					CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiAppend (aggregate, sdaiLOGICAL, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiAppend (aggregate, sdaiLOGICAL, val);					CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiAppend (aggregate, sdaiENUM, val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiENUM, val);
+		///							sdaiAppend (aggregate, sdaiENUM, val);						CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiAppend (aggregate, sdaiBINARY, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiBINARY, val);
+		///							sdaiAppend (aggregate, sdaiBINARY, val);					CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiAppend (aggregate, sdaiSTRING, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiSTRING, val);
+		///							sdaiAppend (aggregate, sdaiSTRING, val);					CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiAppend (aggregate, sdaiUNICODE, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiUNICODE, val);
+		///							sdaiAppend (aggregate, sdaiUNICODE, val);					CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiAppend (aggregate, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiAppend (aggregate, sdaiEXPRESSSTRING, val);				CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiAppend (aggregate, sdaiINSTANCE, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiAppend (aggregate, sdaiINSTANCE, val);					CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiAppend (aggregate, sdaiAGGR, val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiAppend (aggregate, sdaiAGGR, val);						CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiAppend (aggregate, sdaiADB, val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiAppend (aggregate, sdaiADB, val);						CIS2Engine.sdaiAppend (aggregate, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -3053,22 +3053,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void sdaiAppend(int_t aggregate, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void sdaiAppend(int_t aggregate, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void sdaiAppend(int_t aggregate, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void sdaiAppend(int_t aggregate, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void sdaiAppend(int_t aggregate, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAppend")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAppend")]
 		public static extern void sdaiAppend(int_t aggregate, int_t valueType, byte[] value);
 
 		public static void sdaiAppend(int_t aggregate, int_t valueType, string value)
@@ -3085,7 +3085,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiAdd                                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiAdd&lang=CS64)
+		///		sdaiAdd                                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiAdd&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiAdd, and it works similarly for all put-functions.
@@ -3098,45 +3098,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiAdd (aggregate, sdaiINTEGER, &val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiAdd (aggregate, sdaiINTEGER, &val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiAdd (aggregate, sdaiREAL, &val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiREAL, ref val);
+		///							sdaiAdd (aggregate, sdaiREAL, &val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiAdd (aggregate, sdaiBOOLEAN, &val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiAdd (aggregate, sdaiBOOLEAN, &val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiAdd (aggregate, sdaiLOGICAL, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiAdd (aggregate, sdaiLOGICAL, val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiAdd (aggregate, sdaiENUM, val);							STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiENUM, val);
+		///							sdaiAdd (aggregate, sdaiENUM, val);							CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiAdd (aggregate, sdaiBINARY, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiBINARY, val);
+		///							sdaiAdd (aggregate, sdaiBINARY, val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiAdd (aggregate, sdaiSTRING, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiSTRING, val);
+		///							sdaiAdd (aggregate, sdaiSTRING, val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiAdd (aggregate, sdaiUNICODE, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiUNICODE, val);
+		///							sdaiAdd (aggregate, sdaiUNICODE, val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiAdd (aggregate, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiAdd (aggregate, sdaiEXPRESSSTRING, val);				CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiAdd (aggregate, sdaiINSTANCE, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiAdd (aggregate, sdaiINSTANCE, val);						CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiAdd (aggregate, sdaiAGGR, val);							STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiAdd (aggregate, sdaiAGGR, val);							CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiAdd (aggregate, sdaiADB, val);							STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiAdd (aggregate, sdaiADB, val);							CIS2Engine.sdaiAdd (aggregate, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -3161,22 +3161,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void sdaiAdd(int_t aggregate, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void sdaiAdd(int_t aggregate, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void sdaiAdd(int_t aggregate, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void sdaiAdd(int_t aggregate, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void sdaiAdd(int_t aggregate, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiAdd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiAdd")]
 		public static extern void sdaiAdd(int_t aggregate, int_t valueType, byte[] value);
 
 		public static void sdaiAdd(int_t aggregate, int_t valueType, string value)
@@ -3193,7 +3193,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertByIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertByIndex&lang=CS64)
+		///		sdaiInsertByIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertByIndex&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiInsertByIndex, and it works similarly for all put-functions.
@@ -3206,45 +3206,45 @@ namespace RDF
 		///	valueType				C/C++															C#
 		///
 		///	sdaiINTEGER				int_t val = 123;												int_t val = 123;
-		///							sdaiInsertByIndex (aggregate, index, sdaiINTEGER, &val);		STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiINTEGER, &val);		CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;											double val = 123.456;
-		///							sdaiInsertByIndex (aggregate, index, sdaiREAL, &val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiREAL, ref val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiREAL, &val);			CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;										bool val = true;
-		///							sdaiInsertByIndex (aggregate, index, sdaiBOOLEAN, &val);		STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiBOOLEAN, &val);		CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";											string val = "U";
-		///							sdaiInsertByIndex (aggregate, index, sdaiLOGICAL, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiLOGICAL, val);			CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";								string val = "NOTDEFINED";
-		///							sdaiInsertByIndex (aggregate, index, sdaiENUM, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiENUM, val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiENUM, val);			CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";								string val = "0123456ABC";
-		///							sdaiInsertByIndex (aggregate, index, sdaiBINARY, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiBINARY, val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiBINARY, val);			CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";							string val = "My Simple String";
-		///							sdaiInsertByIndex (aggregate, index, sdaiSTRING, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiSTRING, val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiSTRING, val);			CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";						string val = "Any Unicode String";
-		///							sdaiInsertByIndex (aggregate, index, sdaiUNICODE, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiUNICODE, val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiUNICODE, val);			CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";		string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiInsertByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiInsertByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiInsertByIndex (aggregate, index, sdaiINSTANCE, val);		STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiInsertByIndex (aggregate, index, sdaiINSTANCE, val);		CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);						int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);							STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiInsertByIndex (aggregate, index, sdaiAGGR, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);							CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiInsertByIndex (aggregate, index, sdaiAGGR, val);			CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;										int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiInsertByIndex (aggregate, index, sdaiADB, val);				STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiInsertByIndex (aggregate, index, sdaiADB, val);				CIS2Engine.sdaiInsertByIndex (aggregate, index, CIS2Engine.sdaiADB, val);	
 		///							...																...
-		///							sdaiDeleteADB (val);	//	optional							STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional							CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -3269,22 +3269,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void sdaiInsertByIndex(int_t aggregate, int_t index, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void sdaiInsertByIndex(int_t aggregate, int_t index, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void sdaiInsertByIndex(int_t aggregate, int_t index, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void sdaiInsertByIndex(int_t aggregate, int_t index, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void sdaiInsertByIndex(int_t aggregate, int_t index, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertByIndex")]
 		public static extern void sdaiInsertByIndex(int_t aggregate, int_t index, int_t valueType, byte[] value);
 
 		public static void sdaiInsertByIndex(int_t aggregate, int_t index, int_t valueType, string value)
@@ -3301,7 +3301,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertBefore                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertBefore&lang=CS64)
+		///		sdaiInsertBefore                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertBefore&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiInsertBefore, and it works similarly for all put-functions.
@@ -3314,45 +3314,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiInsertBefore (iterator, sdaiINTEGER, &val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiInsertBefore (iterator, sdaiINTEGER, &val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiInsertBefore (iterator, sdaiREAL, &val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiREAL, ref val);
+		///							sdaiInsertBefore (iterator, sdaiREAL, &val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiInsertBefore (iterator, sdaiBOOLEAN, &val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiInsertBefore (iterator, sdaiBOOLEAN, &val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiInsertBefore (iterator, sdaiLOGICAL, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiInsertBefore (iterator, sdaiLOGICAL, val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiInsertBefore (iterator, sdaiENUM, val);					STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiENUM, val);
+		///							sdaiInsertBefore (iterator, sdaiENUM, val);					CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiInsertBefore (iterator, sdaiBINARY, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiBINARY, val);
+		///							sdaiInsertBefore (iterator, sdaiBINARY, val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiInsertBefore (iterator, sdaiSTRING, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiSTRING, val);
+		///							sdaiInsertBefore (iterator, sdaiSTRING, val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiInsertBefore (iterator, sdaiUNICODE, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiUNICODE, val);
+		///							sdaiInsertBefore (iterator, sdaiUNICODE, val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiInsertBefore (iterator, sdaiEXPRESSSTRING, val);		STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiInsertBefore (iterator, sdaiEXPRESSSTRING, val);		CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiInsertBefore (iterator, sdaiINSTANCE, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiInsertBefore (iterator, sdaiINSTANCE, val);				CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiInsertBefore (iterator, sdaiAGGR, val);					STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiInsertBefore (iterator, sdaiAGGR, val);					CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiInsertBefore (iterator, sdaiADB, val);					STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiInsertBefore (iterator, sdaiADB, val);					CIS2Engine.sdaiInsertBefore (iterator, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -3377,22 +3377,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void sdaiInsertBefore(int_t iterator, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void sdaiInsertBefore(int_t iterator, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void sdaiInsertBefore(int_t iterator, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void sdaiInsertBefore(int_t iterator, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void sdaiInsertBefore(int_t iterator, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertBefore")]
 		public static extern void sdaiInsertBefore(int_t iterator, int_t valueType, byte[] value);
 
 		public static void sdaiInsertBefore(int_t iterator, int_t valueType, string value)
@@ -3409,7 +3409,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiInsertAfter                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertAfter&lang=CS64)
+		///		sdaiInsertAfter                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertAfter&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiInsertAfter, and it works similarly for all put-functions.
@@ -3422,45 +3422,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiInsertAfter (iterator, sdaiINTEGER, &val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiInsertAfter (iterator, sdaiINTEGER, &val);				CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiInsertAfter (iterator, sdaiREAL, &val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiREAL, ref val);
+		///							sdaiInsertAfter (iterator, sdaiREAL, &val);					CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiInsertAfter (iterator, sdaiBOOLEAN, &val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiInsertAfter (iterator, sdaiBOOLEAN, &val);				CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiInsertAfter (iterator, sdaiLOGICAL, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiInsertAfter (iterator, sdaiLOGICAL, val);				CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiInsertAfter (iterator, sdaiENUM, val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiENUM, val);
+		///							sdaiInsertAfter (iterator, sdaiENUM, val);					CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiInsertAfter (iterator, sdaiBINARY, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiBINARY, val);
+		///							sdaiInsertAfter (iterator, sdaiBINARY, val);				CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiInsertAfter (iterator, sdaiSTRING, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiSTRING, val);
+		///							sdaiInsertAfter (iterator, sdaiSTRING, val);				CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiInsertAfter (iterator, sdaiUNICODE, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiUNICODE, val);
+		///							sdaiInsertAfter (iterator, sdaiUNICODE, val);				CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiInsertAfter (iterator, sdaiEXPRESSSTRING, val);			STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiInsertAfter (iterator, sdaiEXPRESSSTRING, val);			CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiInsertAfter (iterator, sdaiINSTANCE, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiInsertAfter (iterator, sdaiINSTANCE, val);				CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiInsertAfter (iterator, sdaiAGGR, val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiInsertAfter (iterator, sdaiAGGR, val);					CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiInsertAfter (iterator, sdaiADB, val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiInsertAfter (iterator, sdaiADB, val);					CIS2Engine.sdaiInsertAfter (iterator, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -3485,22 +3485,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void sdaiInsertAfter(int_t iterator, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void sdaiInsertAfter(int_t iterator, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void sdaiInsertAfter(int_t iterator, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void sdaiInsertAfter(int_t iterator, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void sdaiInsertAfter(int_t iterator, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertAfter")]
 		public static extern void sdaiInsertAfter(int_t iterator, int_t valueType, byte[] value);
 
 		public static void sdaiInsertAfter(int_t iterator, int_t valueType, string value)
@@ -3517,7 +3517,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateADB                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateADB&lang=CS64)
+		///		sdaiCreateADB                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateADB&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiCreateADB, and it works similarly for all put-functions.
@@ -3530,38 +3530,38 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							SdaiADB adb = sdaiCreateADB (sdaiINTEGER, &val);			int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiINTEGER, &val);			int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							SdaiADB adb = sdaiCreateADB (sdaiREAL, &val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiREAL, ref val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiREAL, &val);				int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							SdaiADB adb = sdaiCreateADB (sdaiBOOLEAN, &val);			int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiBOOLEAN, ref val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiBOOLEAN, &val);			int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							SdaiADB adb = sdaiCreateADB (sdaiLOGICAL, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiLOGICAL, val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiLOGICAL, val);				int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							SdaiADB adb = sdaiCreateADB (sdaiENUM, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiENUM, val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiENUM, val);				int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							SdaiADB adb = sdaiCreateADB (sdaiBINARY, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiBINARY, val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiBINARY, val);				int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							SdaiADB adb = sdaiCreateADB (sdaiSTRING, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiSTRING, val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiSTRING, val);				int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							SdaiADB adb = sdaiCreateADB (sdaiUNICODE, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiUNICODE, val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiUNICODE, val);				int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							SdaiADB adb = sdaiCreateADB (sdaiEXPRESSSTRING, val);		int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiEXPRESSSTRING, val);
+		///							SdaiADB adb = sdaiCreateADB (sdaiEXPRESSSTRING, val);		int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							SdaiADB adb = sdaiCreateADB (sdaiINSTANCE, val);			int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							SdaiADB adb = sdaiCreateADB (sdaiINSTANCE, val);			int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							SdaiADB adb = sdaiCreateADB (sdaiAGGR, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							SdaiADB adb = sdaiCreateADB (sdaiAGGR, val);				int_t adb = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					not applicable
 		///
@@ -3587,22 +3587,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern int_t sdaiCreateADB(int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern int_t sdaiCreateADB(int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern int_t sdaiCreateADB(int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern int_t sdaiCreateADB(int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern int_t sdaiCreateADB(int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateADB")]
 		public static extern int_t sdaiCreateADB(int_t valueType, byte[] value);
 
 		public static int_t sdaiCreateADB(int_t valueType, string value)
@@ -3620,18 +3620,18 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiCreateAggr                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateAggr&lang=CS64)
+		///		sdaiCreateAggr                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateAggr&lang=CS64)
 		///
 		///	This call creates an aggregation.
 		///	The instance has to be present,
 		///	the attribute argument can be empty (0) in case the aggregation is an nested aggregation for this specific instance,
 		///	preferred use would be use of sdaiCreateNestedAggr in such a case.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateAggr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggr")]
 		public static extern int_t sdaiCreateAggr(int_t instance, int_t attribute);
 
 		/// <summary>
-		///		sdaiCreateAggrBN                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateAggrBN&lang=CS64)
+		///		sdaiCreateAggrBN                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateAggrBN&lang=CS64)
 		///
 		///	This call creates an aggregation.
 		///	The instance has to be present,
@@ -3654,83 +3654,83 @@ namespace RDF
 		///					nullptr
 		///				);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateAggrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggrBN")]
 		public static extern int_t sdaiCreateAggrBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateAggrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateAggrBN")]
 		public static extern int_t sdaiCreateAggrBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		sdaiCreateNPL                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNPL&lang=CS64)
+		///		sdaiCreateNPL                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNPL&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateNPL")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNPL")]
 		public static extern int_t sdaiCreateNPL();
 
 		/// <summary>
-		///		sdaiDeleteNPL                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteNPL&lang=CS64)
+		///		sdaiDeleteNPL                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteNPL&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiDeleteNPL")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteNPL")]
 		public static extern void sdaiDeleteNPL(int_t list);
 
 		/// <summary>
-		///		sdaiCreateNestedAggr                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggr&lang=CS64)
+		///		sdaiCreateNestedAggr                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggr&lang=CS64)
 		///
 		///	This call creates an aggregation within an aggregation.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateNestedAggr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggr")]
 		public static extern int_t sdaiCreateNestedAggr(int_t aggregate);
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByIndex                             (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByIndex&lang=CS64)
+		///		sdaiCreateNestedAggrByIndex                             (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByIndex&lang=CS64)
 		///
 		///	The function creates an aggregate instance and replaces the existing member of the specified ordered aggregate instance
 		///	referenced by the specified index.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateNestedAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByIndex")]
 		public static extern int_t sdaiCreateNestedAggrByIndex(int_t aggregate, int_t index);
 
 		/// <summary>
-		///		sdaiInsertNestedAggrByIndex                             (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrByIndex&lang=CS64)
+		///		sdaiInsertNestedAggrByIndex                             (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrByIndex&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of the specified ordered aggregate instance.
 		///	The newly created aggregate is inserted into the aggregate at the position referenced by the specified index.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertNestedAggrByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrByIndex")]
 		public static extern int_t sdaiInsertNestedAggrByIndex(int_t aggregate, int_t index);
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByItr                               (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByItr&lang=CS64)
+		///		sdaiCreateNestedAggrByItr                               (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByItr&lang=CS64)
 		///
 		///	The function creates an aggregate instance replacing the current member of the aggregate instance
 		///	referenced by the specified iterator.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateNestedAggrByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByItr")]
 		public static extern int_t sdaiCreateNestedAggrByItr(int_t iterator);
 
 		/// <summary>
-		///		sdaiInsertNestedAggrBefore                              (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrBefore&lang=CS64)
+		///		sdaiInsertNestedAggrBefore                              (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrBefore&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance.
 		///	The newly created aggregate is inserted into the list instance before the member referenced by the specified iterator.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertNestedAggrBefore")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrBefore")]
 		public static extern int_t sdaiInsertNestedAggrBefore(int_t iterator);
 
 		/// <summary>
-		///		sdaiInsertNestedAggrAfter                               (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrAfter&lang=CS64)
+		///		sdaiInsertNestedAggrAfter                               (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrAfter&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance.
 		///	The newly created aggregate is inserted into the list instance after the member referenced by the specified iterator.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertNestedAggrAfter")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrAfter")]
 		public static extern int_t sdaiInsertNestedAggrAfter(int_t iterator);
 
 		/// <summary>
-		///		sdaiCreateNestedAggrADB                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrADB&lang=CS64)
+		///		sdaiCreateNestedAggrADB                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrADB&lang=CS64)
 		///
 		///	The CreateNestedAggrABD function creates an aggregate instance as a member of (an unordered)
 		///	aggregate instance in the case where the type of the aggregate to create is a SELECT TYPE and
@@ -3738,83 +3738,83 @@ namespace RDF
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateNestedAggrADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrADB")]
 		public static extern int_t sdaiCreateNestedAggrADB(int_t aggregate, int_t selaggrInstance);
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByIndexADB                          (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByIndexADB&lang=CS64)
+		///		sdaiCreateNestedAggrByIndexADB                          (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByIndexADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance and replaces the existing member of the specified ordered aggregate instance 
 		///	referenced by the specified index.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateNestedAggrByIndexADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByIndexADB")]
 		public static extern int_t sdaiCreateNestedAggrByIndexADB(int_t aggregate, int_t index, int_t selaggrInstance);
 
 		/// <summary>
-		///		sdaiInsertNestedAggrByIndexADB                          (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrByIndexADB&lang=CS64)
+		///		sdaiInsertNestedAggrByIndexADB                          (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrByIndexADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance as member of the specified ordered aggregate instance. 
 		///	The newly created aggregate is inserted into the aggregate at the position referenced by the specified index.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertNestedAggrByIndexADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrByIndexADB")]
 		public static extern int_t sdaiInsertNestedAggrByIndexADB(int_t aggregate, int_t index, int_t selaggrInstance);
 
 		/// <summary>
-		///		sdaiCreateNestedAggrByItrADB                            (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByItrADB&lang=CS64)
+		///		sdaiCreateNestedAggrByItrADB                            (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateNestedAggrByItrADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance replacing the current member of the aggregate instance 
 		///	referenced by the specified iterator where the type of the aggregate to create is a SELECT TYPE and ambiguous,
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateNestedAggrByItrADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateNestedAggrByItrADB")]
 		public static extern int_t sdaiCreateNestedAggrByItrADB(int_t iterator, int_t selaggrInstance);
 
 		/// <summary>
-		///		sdaiInsertNestedAggrBeforeADB                           (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrBeforeADB&lang=CS64)
+		///		sdaiInsertNestedAggrBeforeADB                           (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrBeforeADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance where the type of the aggregate to create is a SELECT TYPE and ambiguous.
 		///	The newly created aggregate is inserted into the list instance before the member referenced by the specified iterator.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertNestedAggrBeforeADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrBeforeADB")]
 		public static extern int_t sdaiInsertNestedAggrBeforeADB(int_t iterator, int_t selaggrInstance);
 
 		/// <summary>
-		///		sdaiInsertNestedAggrAfterADB                            (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrAfterADB&lang=CS64)
+		///		sdaiInsertNestedAggrAfterADB                            (https://rdf.bg/cis2doc/index.html?topic=sdaiInsertNestedAggrAfterADB&lang=CS64)
 		///
 		///	The function creates an aggregate instance as a member of a list instance where the type of the aggregate to create is a SELECT TYPE and ambiguous.
 		///	The newly created aggregate is inserted into the list instance after the member referenced by the specified iterator.
 		///	Input ADB is expected to have type path.
 		///	The function sets the value of the ADB with the identifier of the newly created aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiInsertNestedAggrAfterADB")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiInsertNestedAggrAfterADB")]
 		public static extern int_t sdaiInsertNestedAggrAfterADB(int_t iterator, int_t selaggrInstance);
 
 		/// <summary>
-		///		sdaiRemoveByIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiRemoveByIndex&lang=CS64)
+		///		sdaiRemoveByIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiRemoveByIndex&lang=CS64)
 		///
 		///	The function removes the member of the specified list referenced by the specified index.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiRemoveByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemoveByIndex")]
 		public static extern void sdaiRemoveByIndex(int_t aggregate, int_t index);
 
 		/// <summary>
-		///		sdaiRemoveByIterator                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiRemoveByIterator&lang=CS64)
+		///		sdaiRemoveByIterator                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiRemoveByIterator&lang=CS64)
 		///
 		///	The function removes the current member of an aggregate instance, that is not an array, referenced by the specified iterator.
 		///	After executing the function, the iterator position set as if the sdaiNext function had been invoked before the member was removed.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiRemoveByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemoveByIterator")]
 		public static extern void sdaiRemoveByIterator(int_t iterator);
 
 		/// <summary>
-		///		sdaiRemove                                              (https://rdf.bg/stepdoc/index.html?topic=sdaiRemove&lang=CS64)
+		///		sdaiRemove                                              (https://rdf.bg/cis2doc/index.html?topic=sdaiRemove&lang=CS64)
 		///
 		///	The function removes one occurrence of the specified value from the specified unordered aggregate instance.
 		///
@@ -3828,40 +3828,40 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiRemove (aggregate, sdaiINTEGER, &val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiRemove (aggregate, sdaiINTEGER, &val);					CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiRemove (aggregate, sdaiREAL, &val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiREAL, ref val);
+		///							sdaiRemove (aggregate, sdaiREAL, &val);						CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiRemove (aggregate, sdaiBOOLEAN, &val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiRemove (aggregate, sdaiBOOLEAN, &val);					CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiRemove (aggregate, sdaiLOGICAL, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiRemove (aggregate, sdaiLOGICAL, val);					CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiRemove (aggregate, sdaiENUM, val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiENUM, val);
+		///							sdaiRemove (aggregate, sdaiENUM, val);						CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiRemove (aggregate, sdaiBINARY, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiBINARY, val);
+		///							sdaiRemove (aggregate, sdaiBINARY, val);					CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiRemove (aggregate, sdaiSTRING, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiSTRING, val);
+		///							sdaiRemove (aggregate, sdaiSTRING, val);					CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiRemove (aggregate, sdaiUNICODE, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiUNICODE, val);
+		///							sdaiRemove (aggregate, sdaiUNICODE, val);					CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiRemove (aggregate, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiRemove (aggregate, sdaiEXPRESSSTRING, val);				CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
 		///	sdaiINSTANCE			SdaiInstance val = ...										int_t val = ...
-		///							sdaiRemove (aggregate, sdaiINSTANCE, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiINSTANCE, val);
+		///							sdaiRemove (aggregate, sdaiINSTANCE, val);					CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = ...											int_t val = ...
-		///							sdaiRemove (aggregate, sdaiAGGR, val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiAGGR, val);
+		///							sdaiRemove (aggregate, sdaiAGGR, val);						CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					SdaiADB val = ...											int_t val = ...
-		///							sdaiRemove (aggregate, sdaiADB, val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiADB, val);
+		///							sdaiRemove (aggregate, sdaiADB, val);						CIS2Engine.sdaiRemove (aggregate, CIS2Engine.sdaiADB, val);
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -3885,22 +3885,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void sdaiRemove(int_t aggregate, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void sdaiRemove(int_t aggregate, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void sdaiRemove(int_t aggregate, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void sdaiRemove(int_t aggregate, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void sdaiRemove(int_t aggregate, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiRemove")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiRemove")]
 		public static extern void sdaiRemove(int_t aggregate, int_t valueType, byte[] value);
 
 		public static void sdaiRemove(int_t aggregate, int_t valueType, string value)
@@ -3917,33 +3917,33 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiTestArrayByIndex                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiTestArrayByIndex&lang=CS64)
+		///		sdaiTestArrayByIndex                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiTestArrayByIndex&lang=CS64)
 		///
 		///	The function tests whether the member of the specified array referenced by the specified index position has a value.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiTestArrayByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestArrayByIndex")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiTestArrayByIndex(int_t aggregate, int_t index);
 
 		/// <summary>
-		///		sdaiTestArrayByItr                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiTestArrayByItr&lang=CS64)
+		///		sdaiTestArrayByItr                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiTestArrayByItr&lang=CS64)
 		///
 		///	The function tests whether the member of the specified array referenced by the specified index position has a value.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiTestArrayByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestArrayByItr")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiTestArrayByItr(int_t iterator);
 
 		/// <summary>
-		///		sdaiCreateInstance                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstance&lang=CS64)
+		///		sdaiCreateInstance                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstance&lang=CS64)
 		///
 		///	This call creates an instance of the given entity.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstance")]
 		public static extern int_t sdaiCreateInstance(int_t model, int_t entity);
 
 		/// <summary>
-		///		sdaiCreateInstanceBN                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstanceBN&lang=CS64)
+		///		sdaiCreateInstanceBN                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstanceBN&lang=CS64)
 		///
 		///	This call creates an instance of the given entity.
 		///
@@ -3956,51 +3956,51 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBN")]
 		public static extern int_t sdaiCreateInstanceBN(int_t model, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBN")]
 		public static extern int_t sdaiCreateInstanceBN(int_t model, byte[] entityName);
 
 		/// <summary>
-		///		sdaiCreateComplexInstance                               (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateComplexInstance&lang=CS64)
+		///		sdaiCreateComplexInstance                               (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateComplexInstance&lang=CS64)
 		///
 		///	This call creates a new application instance of the specified type, as determined by a constructed entity type
 		///	that is made up of the supplied simple entity types, in the specified SDAI model.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateComplexInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateComplexInstance")]
 		public static extern int_t sdaiCreateComplexInstance(int_t model, int_t entityList);
 
 		/// <summary>
-		///		sdaiCreateComplexInstanceBN                             (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateComplexInstanceBN&lang=CS64)
+		///		sdaiCreateComplexInstanceBN                             (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateComplexInstanceBN&lang=CS64)
 		///
 		///	This call creates a new application instance of the specified type, as determined by a constructed entity type
 		///	that is made up of the supplied simple entity types, in the specified SDAI model.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateComplexInstanceBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateComplexInstanceBN")]
 		public static extern int_t sdaiCreateComplexInstanceBN(int_t model, int_t nameNumber, out IntPtr nameVector);
 
 		/// <summary>
-		///		sdaiDeleteInstance                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteInstance&lang=CS64)
+		///		sdaiDeleteInstance                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteInstance&lang=CS64)
 		///
 		///	This call will delete an existing instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiDeleteInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteInstance")]
 		public static extern void sdaiDeleteInstance(int_t instance);
 
 		/// <summary>
-		///		sdaiPutADBTypePath                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiPutADBTypePath&lang=CS64)
+		///		sdaiPutADBTypePath                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiPutADBTypePath&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBTypePath")]
 		public static extern void sdaiPutADBTypePath(int_t ADB, int_t pathCount, string path);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutADBTypePath")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutADBTypePath")]
 		public static extern void sdaiPutADBTypePath(int_t ADB, int_t pathCount, byte[] path);
 
 		/// <summary>
-		///		sdaiPutAttr                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAttr&lang=CS64)
+		///		sdaiPutAttr                                             (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAttr&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAttr, and it works similarly for all put-functions.
@@ -4013,45 +4013,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiPutAttr (instance, attribute, sdaiINTEGER, &val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiPutAttr (instance, attribute, sdaiINTEGER, &val);		CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiPutAttr (instance, attribute, sdaiREAL, &val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiREAL, ref val);
+		///							sdaiPutAttr (instance, attribute, sdaiREAL, &val);			CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiPutAttr (instance, attribute, sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiPutAttr (instance, attribute, sdaiBOOLEAN, &val);		CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiPutAttr (instance, attribute, sdaiLOGICAL, val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiPutAttr (instance, attribute, sdaiLOGICAL, val);		CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiPutAttr (instance, attribute, sdaiENUM, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiENUM, val);
+		///							sdaiPutAttr (instance, attribute, sdaiENUM, val);			CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiPutAttr (instance, attribute, sdaiBINARY, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiBINARY, val);
+		///							sdaiPutAttr (instance, attribute, sdaiBINARY, val);			CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiPutAttr (instance, attribute, sdaiSTRING, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiSTRING, val);
+		///							sdaiPutAttr (instance, attribute, sdaiSTRING, val);			CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiPutAttr (instance, attribute, sdaiUNICODE, val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiUNICODE, val);
+		///							sdaiPutAttr (instance, attribute, sdaiUNICODE, val);		CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiPutAttr (instance, attribute, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiPutAttr (instance, attribute, sdaiEXPRESSSTRING, val);	CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiPutAttr (instance, attribute, sdaiINSTANCE, val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiPutAttr (instance, attribute, sdaiINSTANCE, val);		CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiPutAttr (instance, attribute, sdaiAGGR, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiPutAttr (instance, attribute, sdaiAGGR, val);			CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiPutAttr (instance, attribute, sdaiADB, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiPutAttr (instance, attribute, sdaiADB, val);			CIS2Engine.sdaiPutAttr (instance, attribute, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -4076,22 +4076,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void sdaiPutAttr(int_t instance, int_t attribute, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void sdaiPutAttr(int_t instance, int_t attribute, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void sdaiPutAttr(int_t instance, int_t attribute, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void sdaiPutAttr(int_t instance, int_t attribute, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void sdaiPutAttr(int_t instance, int_t attribute, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttr")]
 		public static extern void sdaiPutAttr(int_t instance, int_t attribute, int_t valueType, byte[] value);
 
 		public static void sdaiPutAttr(int_t instance, int_t attribute, int_t valueType, string value)
@@ -4108,7 +4108,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutAttrBN                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAttrBN&lang=CS64)
+		///		sdaiPutAttrBN                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAttrBN&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAttrBN, and it works similarly for all put-functions.
@@ -4121,45 +4121,45 @@ namespace RDF
 		///	valueType				C/C++															C#
 		///
 		///	sdaiINTEGER				int_t val = 123;												int_t val = 123;
-		///							sdaiPutAttrBN (instance, "attrName", sdaiINTEGER, &val);		STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiINTEGER, &val);		CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;											double val = 123.456;
-		///							sdaiPutAttrBN (instance, "attrName", sdaiREAL, &val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiREAL, ref val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiREAL, &val);			CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;										bool val = true;
-		///							sdaiPutAttrBN (instance, "attrName", sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiBOOLEAN, &val);		CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";											string val = "U";
-		///							sdaiPutAttrBN (instance, "attrName", sdaiLOGICAL, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiLOGICAL, val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiLOGICAL, val);			CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";								string val = "NOTDEFINED";
-		///							sdaiPutAttrBN (instance, "attrName", sdaiENUM, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiENUM, val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiENUM, val);			CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";								string val = "0123456ABC";
-		///							sdaiPutAttrBN (instance, "attrName", sdaiBINARY, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiBINARY, val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiBINARY, val);			CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";							string val = "My Simple String";
-		///							sdaiPutAttrBN (instance, "attrName", sdaiSTRING, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiSTRING, val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiSTRING, val);			CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";						string val = "Any Unicode String";
-		///							sdaiPutAttrBN (instance, "attrName", sdaiUNICODE, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiUNICODE, val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiUNICODE, val);			CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";		string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiPutAttrBN (instance, "attrName", sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiEXPRESSSTRING, val);	CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiPutAttrBN (instance, "attrName", sdaiINSTANCE, val);		STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiPutAttrBN (instance, "attrName", sdaiINSTANCE, val);		CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);						int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);							STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiPutAttrBN (instance, "attrName", sdaiAGGR, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);							CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiPutAttrBN (instance, "attrName", sdaiAGGR, val);			CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;										int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiPutAttrBN (instance, "attrName", sdaiADB, val);				STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiPutAttrBN (instance, "attrName", sdaiADB, val);				CIS2Engine.sdaiPutAttrBN (instance, "attrName", CIS2Engine.sdaiADB, val);	
 		///							...																...
-		///							sdaiDeleteADB (val);	//	optional							STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional							CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -4197,40 +4197,40 @@ namespace RDF
 		///				value
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, string attributeName, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, string attributeName, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, string attributeName, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, string attributeName, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, string attributeName, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, string attributeName, int_t valueType, byte[] value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, byte[] attributeName, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, byte[] attributeName, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, byte[] attributeName, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, byte[] attributeName, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, byte[] attributeName, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAttrBN")]
 		public static extern void sdaiPutAttrBN(int_t instance, byte[] attributeName, int_t valueType, byte[] value);
 
 		public static void sdaiPutAttrBN(int_t instance, string attributeName, int_t valueType, string value)
@@ -4247,15 +4247,15 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiUnsetAttr                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetAttr&lang=CS64)
+		///		sdaiUnsetAttr                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetAttr&lang=CS64)
 		///
 		///	This call removes all data from a specific attribute for the given instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiUnsetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttr")]
 		public static extern void sdaiUnsetAttr(int_t instance, int_t attribute);
 
 		/// <summary>
-		///		sdaiUnsetAttrBN                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetAttrBN&lang=CS64)
+		///		sdaiUnsetAttrBN                                         (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetAttrBN&lang=CS64)
 		///
 		///	This call removes all data from a specific attribute for the given instance.
 		///
@@ -4270,41 +4270,41 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiUnsetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttrBN")]
 		public static extern void sdaiUnsetAttrBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiUnsetAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetAttrBN")]
 		public static extern void sdaiUnsetAttrBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		engiSetComment                                          (https://rdf.bg/stepdoc/index.html?topic=engiSetComment&lang=CS64)
+		///		engiSetComment                                          (https://rdf.bg/cis2doc/index.html?topic=engiSetComment&lang=CS64)
 		///
 		///	This call can be used to add a comment to an instance when exporting the content. The comment is available in the exported/saved IFC file.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiSetComment")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetComment")]
 		public static extern void engiSetComment(int_t instance, string comment);
 
-		[DllImport(libstepengine, EntryPoint = "engiSetComment")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetComment")]
 		public static extern void engiSetComment(int_t instance, byte[] comment);
 
 		/// <summary>
-		///		engiGetInstanceLocalId                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceLocalId&lang=CS64)
+		///		engiGetInstanceLocalId                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetInstanceLocalId&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetInstanceLocalId")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetInstanceLocalId")]
 		public static extern Int64 engiGetInstanceLocalId(int_t instance);
 
 		/// <summary>
-		///		sdaiTestAttr                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiTestAttr&lang=CS64)
+		///		sdaiTestAttr                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiTestAttr&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiTestAttr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttr")]
 		public static extern int_t sdaiTestAttr(int_t instance, int_t attribute);
 
 		/// <summary>
-		///		sdaiTestAttrBN                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiTestAttrBN&lang=CS64)
+		///		sdaiTestAttrBN                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiTestAttrBN&lang=CS64)
 		///
 		///	Technically it will transform into the following call
 		///		sdaiGetAttrDefinition(
@@ -4314,68 +4314,68 @@ namespace RDF
 		///				attributeName
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiTestAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttrBN")]
 		public static extern int_t sdaiTestAttrBN(int_t instance, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiTestAttrBN")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiTestAttrBN")]
 		public static extern int_t sdaiTestAttrBN(int_t instance, byte[] attributeName);
 
 		/// <summary>
-		///		sdaiCreateInstanceEI                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstanceEI&lang=CS64)
+		///		sdaiCreateInstanceEI                                    (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstanceEI&lang=CS64)
 		///
 		///	This call creates an instance at a specific given express ID, the instance is only created if the express ID was not used yet.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateInstanceEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceEI")]
 		public static extern int_t sdaiCreateInstanceEI(int_t model, int_t entity, Int64 expressID);
 
 		/// <summary>
-		///		sdaiCreateInstanceBNEI                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstanceBNEI&lang=CS64)
+		///		sdaiCreateInstanceBNEI                                  (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateInstanceBNEI&lang=CS64)
 		///
 		///	This call creates an instance at a specific given express ID, the instance is only created if the express ID was not used yet.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateInstanceBNEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBNEI")]
 		public static extern int_t sdaiCreateInstanceBNEI(int_t model, string entityName, Int64 expressID);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateInstanceBNEI")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateInstanceBNEI")]
 		public static extern int_t sdaiCreateInstanceBNEI(int_t model, byte[] entityName, Int64 expressID);
 
 		/// <summary>
-		///		sdaiCreateIterator                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateIterator&lang=CS64)
+		///		sdaiCreateIterator                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiCreateIterator&lang=CS64)
 		///
 		///	This function creates an iterator associated with the specified aggregate instance.
 		///	The iterator is positioned as if the sdaiBeginning function had been executed such that so that no
 		///	member of the aggregate is referenced as the current member.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiCreateIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiCreateIterator")]
 		public static extern int_t sdaiCreateIterator(int_t aggregate);
 
 		/// <summary>
-		///		sdaiDeleteIterator                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteIterator&lang=CS64)
+		///		sdaiDeleteIterator                                      (https://rdf.bg/cis2doc/index.html?topic=sdaiDeleteIterator&lang=CS64)
 		///
 		///	This function deletes the specified iterator.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiDeleteIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiDeleteIterator")]
 		public static extern void sdaiDeleteIterator(int_t iterator);
 
 		/// <summary>
-		///		sdaiBeginning                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiBeginning&lang=CS64)
+		///		sdaiBeginning                                           (https://rdf.bg/cis2doc/index.html?topic=sdaiBeginning&lang=CS64)
 		///
 		///	The function positions the iterator at the beginning of its associated aggregate instance such that there is no current member.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiBeginning")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiBeginning")]
 		public static extern void sdaiBeginning(int_t iterator);
 
 		/// <summary>
-		///		sdaiNext                                                (https://rdf.bg/stepdoc/index.html?topic=sdaiNext&lang=CS64)
+		///		sdaiNext                                                (https://rdf.bg/cis2doc/index.html?topic=sdaiNext&lang=CS64)
 		///
 		///	This function positions the iterator to the succeeding member of the associated aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiNext")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiNext")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiNext(int_t iterator);
 
 		/// <summary>
-		///		sdaiPrevious                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiPrevious&lang=CS64)
+		///		sdaiPrevious                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiPrevious&lang=CS64)
 		///
 		///	This function positions the specified iterator so that the preceding member of its subject
 		///	ordered aggregate instance shall become the current member.
@@ -4383,19 +4383,19 @@ namespace RDF
 		///	If the iterator is at the beginning of the aggregate no repositioning occur.
 		///	If the iterator references the first member of the aggregate, the iterator is set at the beginning so there is no current member.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPrevious")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPrevious")]
 		public static extern int_t sdaiPrevious(int_t iterator);
 
 		/// <summary>
-		///		sdaiEnd                                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiEnd&lang=CS64)
+		///		sdaiEnd                                                 (https://rdf.bg/cis2doc/index.html?topic=sdaiEnd&lang=CS64)
 		///
 		///	This function positions the specified iterator at the end of the ordered aggregate instance members such that there is no current member.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiEnd")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiEnd")]
 		public static extern void sdaiEnd(int_t iterator);
 
 		/// <summary>
-		///		sdaiIsMember                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiIsMember&lang=CS64)
+		///		sdaiIsMember                                            (https://rdf.bg/cis2doc/index.html?topic=sdaiIsMember&lang=CS64)
 		///
 		///	The function determines whether the specified primitive or instance value is contained
 		///	in the aggregate. In the case of aggregate members represented by ADBs, both the data value and data
@@ -4411,40 +4411,40 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiIsMember (sdaiINTEGER, &val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiIsMember (sdaiINTEGER, &val);							CIS2Engine.sdaiIsMember (CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiIsMember (sdaiREAL, &val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiREAL, ref val);
+		///							sdaiIsMember (sdaiREAL, &val);								CIS2Engine.sdaiIsMember (CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiIsMember (sdaiBOOLEAN, &val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiIsMember (sdaiBOOLEAN, &val);							CIS2Engine.sdaiIsMember (CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiIsMember (sdaiLOGICAL, val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiLOGICAL, val);
+		///							sdaiIsMember (sdaiLOGICAL, val);							CIS2Engine.sdaiIsMember (CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiIsMember (sdaiENUM, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiENUM, val);
+		///							sdaiIsMember (sdaiENUM, val);								CIS2Engine.sdaiIsMember (CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiIsMember (sdaiBINARY, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiBINARY, val);
+		///							sdaiIsMember (sdaiBINARY, val);								CIS2Engine.sdaiIsMember (CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiIsMember (sdaiSTRING, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiSTRING, val);
+		///							sdaiIsMember (sdaiSTRING, val);								CIS2Engine.sdaiIsMember (CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiIsMember (sdaiUNICODE, val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiUNICODE, val);
+		///							sdaiIsMember (sdaiUNICODE, val);							CIS2Engine.sdaiIsMember (CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiIsMember (sdaiEXPRESSSTRING, val);						STEPEngine.sdaiIsMember (STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiIsMember (sdaiEXPRESSSTRING, val);						CIS2Engine.sdaiIsMember (CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
 		///	sdaiINSTANCE			SdaiInstance val = ...										int_t val = ...
-		///							sdaiIsMember (sdaiINSTANCE, val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiINSTANCE, val);
+		///							sdaiIsMember (sdaiINSTANCE, val);							CIS2Engine.sdaiIsMember (CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = ...											int_t val = ...
-		///							sdaiIsMember (sdaiAGGR, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiAGGR, val);
+		///							sdaiIsMember (sdaiAGGR, val);								CIS2Engine.sdaiIsMember (CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					SdaiADB val = ...											int_t val = ...
-		///							sdaiIsMember (sdaiADB, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiADB, val);
+		///							sdaiIsMember (sdaiADB, val);								CIS2Engine.sdaiIsMember (CIS2Engine.sdaiADB, val);
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -4468,27 +4468,27 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiIsMember(int_t aggregate, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiIsMember(int_t aggregate, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiIsMember(int_t aggregate, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiIsMember(int_t aggregate, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiIsMember(int_t aggregate, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiIsMember")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiIsMember")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool sdaiIsMember(int_t aggregate, int_t valueType, byte[] value);
 
@@ -4508,121 +4508,121 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiGetAggrElementBoundByItr                            (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrElementBoundByItr&lang=CS64)
+		///		sdaiGetAggrElementBoundByItr                            (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrElementBoundByItr&lang=CS64)
 		///
 		///	The function returns the current value of the real precision, the string width, or the binary width
 		///	for the current member referenced by the specified iterator.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrElementBoundByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrElementBoundByItr")]
 		public static extern int_t sdaiGetAggrElementBoundByItr(int_t iterator);
 
 		/// <summary>
-		///		sdaiGetAggrElementBoundByIndex                          (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrElementBoundByIndex&lang=CS64)
+		///		sdaiGetAggrElementBoundByIndex                          (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrElementBoundByIndex&lang=CS64)
 		///
 		///	The function returns the current value of the real precision, the string width, or the binary width 
 		///	of the aggregate element at the specified index position in the specified ordered aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrElementBoundByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrElementBoundByIndex")]
 		public static extern int_t sdaiGetAggrElementBoundByIndex(int_t aggregate, int_t index);
 
 		/// <summary>
-		///		sdaiGetLowerBound                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetLowerBound&lang=CS64)
+		///		sdaiGetLowerBound                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetLowerBound&lang=CS64)
 		///
 		///	The function returns the current value of the lower bound, or index, of the specified aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetLowerBound")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetLowerBound")]
 		public static extern int_t sdaiGetLowerBound(int_t aggregate);
 
 		/// <summary>
-		///		sdaiGetUpperBound                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetUpperBound&lang=CS64)
+		///		sdaiGetUpperBound                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetUpperBound&lang=CS64)
 		///
 		///	The function returns the current value of the upper bound, or index, of the specified aggregate instance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetUpperBound")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetUpperBound")]
 		public static extern int_t sdaiGetUpperBound(int_t aggregate);
 
 		/// <summary>
-		///		sdaiGetLowerIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetLowerIndex&lang=CS64)
+		///		sdaiGetLowerIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetLowerIndex&lang=CS64)
 		///
 		///	The function returns the value of the lower index of the specified array instance when it was created.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetLowerIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetLowerIndex")]
 		public static extern int_t sdaiGetLowerIndex(int_t aggregate);
 
 		/// <summary>
-		///		sdaiGetUpperIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetUpperIndex&lang=CS64)
+		///		sdaiGetUpperIndex                                       (https://rdf.bg/cis2doc/index.html?topic=sdaiGetUpperIndex&lang=CS64)
 		///
 		///	The function returns the value of the upper index of the specified array instance when it was created.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetUpperIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetUpperIndex")]
 		public static extern int_t sdaiGetUpperIndex(int_t aggregate);
 
 		/// <summary>
-		///		sdaiUnsetArrayByIndex                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetArrayByIndex&lang=CS64)
+		///		sdaiUnsetArrayByIndex                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetArrayByIndex&lang=CS64)
 		///
 		///	The function restores the unset (not assigned a value) status of the member
 		///	of the specified array at the specified index position.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiUnsetArrayByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetArrayByIndex")]
 		public static extern void sdaiUnsetArrayByIndex(int_t array, int_t index);
 
 		/// <summary>
-		///		sdaiUnsetArrayByItr                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetArrayByItr&lang=CS64)
+		///		sdaiUnsetArrayByItr                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiUnsetArrayByItr&lang=CS64)
 		///
 		///	The function restores the unset (not assigned a value) status of a member at the
 		///	position identified by the iterator in the array associated with the iterator.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiUnsetArrayByItr")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiUnsetArrayByItr")]
 		public static extern void sdaiUnsetArrayByItr(int_t iterator);
 
 		/// <summary>
-		///		sdaiReindexArray                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiReindexArray&lang=CS64)
+		///		sdaiReindexArray                                        (https://rdf.bg/cis2doc/index.html?topic=sdaiReindexArray&lang=CS64)
 		///
 		///	The function resizes the specified array instance setting the lower, or upper index,
 		///	or both, based upon the current population of the application schema.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiReindexArray")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiReindexArray")]
 		public static extern void sdaiReindexArray(int_t array);
 
 		/// <summary>
-		///		sdaiResetArrayIndex                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiResetArrayIndex&lang=CS64)
+		///		sdaiResetArrayIndex                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiResetArrayIndex&lang=CS64)
 		///
 		///	The function shall resizes the specified array instance setting the lower and upper
 		///	index with the specified values.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiResetArrayIndex")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiResetArrayIndex")]
 		public static extern void sdaiResetArrayIndex(int_t array, int_t lower, int_t upper);
 
 		/// <summary>
-		///		engiEnableDerivedAttributes                             (https://rdf.bg/stepdoc/index.html?topic=engiEnableDerivedAttributes&lang=CS64)
+		///		engiEnableDerivedAttributes                             (https://rdf.bg/cis2doc/index.html?topic=engiEnableDerivedAttributes&lang=CS64)
 		///
 		///	The function enables calculation of derived attributes for sdaiGetAttr(BN) and other get value functions and dynamic aggregation indexes.
 		///	Returns success flag.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiEnableDerivedAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiEnableDerivedAttributes")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiEnableDerivedAttributes(int_t model, [param: MarshalAs(UnmanagedType.U1)] bool enable);
 
 		/// <summary>
-		///		engiEvaluateAllDerivedAttributes                        (https://rdf.bg/stepdoc/index.html?topic=engiEvaluateAllDerivedAttributes&lang=CS64)
+		///		engiEvaluateAllDerivedAttributes                        (https://rdf.bg/cis2doc/index.html?topic=engiEvaluateAllDerivedAttributes&lang=CS64)
 		///
 		///	The function evaluates and replaces all * with values, optionally can handle $ values as derived attributes.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiEvaluateAllDerivedAttributes")]
+		[DllImport(libcis2engine, EntryPoint = "engiEvaluateAllDerivedAttributes")]
 		public static extern void engiEvaluateAllDerivedAttributes(int_t model, [param: MarshalAs(UnmanagedType.U1)] bool includeNullValues);
 
 		/// <summary>
-		///		engiIsComplexEntity                                     (https://rdf.bg/stepdoc/index.html?topic=engiIsComplexEntity&lang=CS64)
+		///		engiIsComplexEntity                                     (https://rdf.bg/cis2doc/index.html?topic=engiIsComplexEntity&lang=CS64)
 		///
 		///	The function checks if instances of the specified entity are complex instances.
 		///	You can use engiGetEntityParentEx to list components.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiIsComplexEntity")]
+		[DllImport(libcis2engine, EntryPoint = "engiIsComplexEntity")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiIsComplexEntity(int_t entity);
 
 		/// <summary>
-		///		setSegmentation                                         (https://rdf.bg/stepdoc/index.html?topic=setSegmentation&lang=CS64)
+		///		setSegmentation                                         (https://rdf.bg/cis2doc/index.html?topic=setSegmentation&lang=CS64)
 		///
 		///	This call sets the segmentation for any curved part of an object in case it is defined by a circle, ellipse, nurbs etc.
 		///
@@ -4633,11 +4633,11 @@ namespace RDF
 		///	For example a slightly curved wall with large size will get much more precise segmentation as the segmentLength
 		///	will force the segmentation for the wall to increase.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "setSegmentation")]
 		public static extern void setSegmentation(int_t model, int_t segmentationParts, double segmentationLength);
 
 		/// <summary>
-		///		getSegmentation                                         (https://rdf.bg/stepdoc/index.html?topic=getSegmentation&lang=CS64)
+		///		getSegmentation                                         (https://rdf.bg/cis2doc/index.html?topic=getSegmentation&lang=CS64)
 		///
 		///	This returns the set values for segmentationParts and segmentationLength. Both attributes are optional.
 		///	The values can be changed through the API call setSegmentation().
@@ -4645,23 +4645,23 @@ namespace RDF
 		///		segmentationParts  = 36
 		///		segmentationLength = 0.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "getSegmentation")]
 		public static extern void getSegmentation(int_t model, out int_t segmentationParts, out double segmentationLength);
 
 		/// <summary>
-		///		setEpsilon                                              (https://rdf.bg/stepdoc/index.html?topic=setEpsilon&lang=CS64)
+		///		setEpsilon                                              (https://rdf.bg/cis2doc/index.html?topic=setEpsilon&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setEpsilon")]
+		[DllImport(libcis2engine, EntryPoint = "setEpsilon")]
 		public static extern void setEpsilon(int_t model, int_t mask, double absoluteEpsilon, double relativeEpsilon);
 
 		/// <summary>
-		///		getEpsilon                                              (https://rdf.bg/stepdoc/index.html?topic=getEpsilon&lang=CS64)
+		///		getEpsilon                                              (https://rdf.bg/cis2doc/index.html?topic=getEpsilon&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getEpsilon")]
+		[DllImport(libcis2engine, EntryPoint = "getEpsilon")]
 		public static extern int_t getEpsilon(int_t model, int_t mask, out double absoluteEpsilon, out double relativeEpsilon);
 
 		//
@@ -4669,7 +4669,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		circleSegments                                          (https://rdf.bg/stepdoc/index.html?topic=circleSegments&lang=CS64)
+		///		circleSegments                                          (https://rdf.bg/cis2doc/index.html?topic=circleSegments&lang=CS64)
 		///
 		///	Please use the setSegmentation call, note it is now a call that is model dependent.
 		///
@@ -4678,11 +4678,11 @@ namespace RDF
 		///		getSegmentation(model, nullptr, &segmentationLength);
 		///		setSegmentation(model, circles, segmentationLength);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "circleSegments")]
+		[DllImport(libcis2engine, EntryPoint = "circleSegments")]
 		public static extern void circleSegments(int_t circles, int_t smallCircles);
 
 		/// <summary>
-		///		setMaximumSegmentationLength                            (https://rdf.bg/stepdoc/index.html?topic=setMaximumSegmentationLength&lang=CS64)
+		///		setMaximumSegmentationLength                            (https://rdf.bg/cis2doc/index.html?topic=setMaximumSegmentationLength&lang=CS64)
 		///
 		///	Please use setSegmentation call
 		///
@@ -4691,11 +4691,11 @@ namespace RDF
 		///		getSegmentation(model, &segmentationParts, nullptr);
 		///		setSegmentation(model, segmentationParts, length);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setMaximumSegmentationLength")]
+		[DllImport(libcis2engine, EntryPoint = "setMaximumSegmentationLength")]
 		public static extern void setMaximumSegmentationLength(int_t model, double length);
 
 		/// <summary>
-		///		getProjectUnitConversionFactor                          (https://rdf.bg/stepdoc/index.html?topic=getProjectUnitConversionFactor&lang=CS64)
+		///		getProjectUnitConversionFactor                          (https://rdf.bg/cis2doc/index.html?topic=getProjectUnitConversionFactor&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -4705,14 +4705,14 @@ namespace RDF
 		///
 		///	Optional arguments unitPrefix (for example "MILLI"), unitName (if defined) and SIUnitName (for example "METRE") can be requested.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getProjectUnitConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactor")]
 		public static extern double getProjectUnitConversionFactor(int_t model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(libstepengine, EntryPoint = "getProjectUnitConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactor")]
 		public static extern double getProjectUnitConversionFactor(int_t model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		/// <summary>
-		///		getProjectUnitConversionFactorW                         (https://rdf.bg/stepdoc/index.html?topic=getProjectUnitConversionFactorW&lang=CS64)
+		///		getProjectUnitConversionFactorW                         (https://rdf.bg/cis2doc/index.html?topic=getProjectUnitConversionFactorW&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -4722,14 +4722,14 @@ namespace RDF
 		///
 		///	Optional arguments unitPrefix (for example L"MILLI"), unitName (if defined) and SIUnitName (for example L"METRE") can be requested.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getProjectUnitConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactorW")]
 		public static extern double getProjectUnitConversionFactorW(int_t model, string unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
-		[DllImport(libstepengine, EntryPoint = "getProjectUnitConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getProjectUnitConversionFactorW")]
 		public static extern double getProjectUnitConversionFactorW(int_t model, byte[] unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		/// <summary>
-		///		getUnitInstanceConversionFactor                         (https://rdf.bg/stepdoc/index.html?topic=getUnitInstanceConversionFactor&lang=CS64)
+		///		getUnitInstanceConversionFactor                         (https://rdf.bg/cis2doc/index.html?topic=getUnitInstanceConversionFactor&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -4739,11 +4739,11 @@ namespace RDF
 		///
 		///	Optional arguments unitType (for example "LENGTHUNIT"), unitPrefix (for example "MILLI"), unitName (if defined) and SIUnitName (for example "METRE") can be requested.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getUnitInstanceConversionFactor")]
+		[DllImport(libcis2engine, EntryPoint = "getUnitInstanceConversionFactor")]
 		public static extern double getUnitInstanceConversionFactor(int_t unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		/// <summary>
-		///		getUnitInstanceConversionFactorW                        (https://rdf.bg/stepdoc/index.html?topic=getUnitInstanceConversionFactorW&lang=CS64)
+		///		getUnitInstanceConversionFactorW                        (https://rdf.bg/cis2doc/index.html?topic=getUnitInstanceConversionFactorW&lang=CS64)
 		///
 		///	This function will return the conversion factor compared to the base SI unit.
 		///
@@ -4753,11 +4753,11 @@ namespace RDF
 		///
 		///	Optional arguments unitType (for example L"LENGTHUNIT"), unitPrefix (for example L"MILLI"), unitName (if defined) and SIUnitName (for example L"METRE") can be requested.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getUnitInstanceConversionFactorW")]
+		[DllImport(libcis2engine, EntryPoint = "getUnitInstanceConversionFactorW")]
 		public static extern double getUnitInstanceConversionFactorW(int_t unitInstance, out IntPtr unitType, out IntPtr unitPrefix, out IntPtr unitName, out IntPtr SIUnitName);
 
 		/// <summary>
-		///		setBRepProperties                                       (https://rdf.bg/stepdoc/index.html?topic=setBRepProperties&lang=CS64)
+		///		setBRepProperties                                       (https://rdf.bg/cis2doc/index.html?topic=setBRepProperties&lang=CS64)
 		///
 		///	This call can be used to optimize Boundary Representation or Mesh geometries.
 		///
@@ -4792,11 +4792,11 @@ namespace RDF
 		///			if 0 this setting is applied to all BoundaryRepresentation/Mesh based geometries
 		///			if larger than 0 it is applied to BoundaryRepresentation/Mesh based geometries with vertices size smaller or equal to the given number
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setBRepProperties")]
+		[DllImport(libcis2engine, EntryPoint = "setBRepProperties")]
 		public static extern void setBRepProperties(int_t model, Int64 consistencyCheck, double fraction, double epsilon, int_t maxVerticesSize);
 
 		/// <summary>
-		///		cleanMemory                                             (https://rdf.bg/stepdoc/index.html?topic=cleanMemory&lang=CS64)
+		///		cleanMemory                                             (https://rdf.bg/cis2doc/index.html?topic=cleanMemory&lang=CS64)
 		///
 		///	This call forces cleaning of memory allocated.
 		///	The following mode values are effected:
@@ -4805,39 +4805,39 @@ namespace RDF
 		///		3	cached and non-cached geometry tree structures
 		///		4	clean memory allocated within a session for ADB structures and string values (including enumerations requested as wide char).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "cleanMemory")]
+		[DllImport(libcis2engine, EntryPoint = "cleanMemory")]
 		public static extern void cleanMemory(int_t model, int_t mode);
 
 		/// <summary>
-		///		internalGetP21Line                                      (https://rdf.bg/stepdoc/index.html?topic=internalGetP21Line&lang=CS64)
+		///		internalGetP21Line                                      (https://rdf.bg/cis2doc/index.html?topic=internalGetP21Line&lang=CS64)
 		///
 		///	Returns the line STEP/Express ID of an instance
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalGetP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetP21Line")]
 		public static extern Int64 internalGetP21Line(int_t instance);
 
 		/// <summary>
-		///		internalForceInstanceFromP21Line                        (https://rdf.bg/stepdoc/index.html?topic=internalForceInstanceFromP21Line&lang=CS64)
+		///		internalForceInstanceFromP21Line                        (https://rdf.bg/cis2doc/index.html?topic=internalForceInstanceFromP21Line&lang=CS64)
 		///
 		///	Returns an instance based on the model and STEP/Express ID (even when the instance itself might be non-existant).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalForceInstanceFromP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalForceInstanceFromP21Line")]
 		public static extern int_t internalForceInstanceFromP21Line(int_t model, Int64 P21Line);
 
 		/// <summary>
-		///		internalGetInstanceFromP21Line                          (https://rdf.bg/stepdoc/index.html?topic=internalGetInstanceFromP21Line&lang=CS64)
+		///		internalGetInstanceFromP21Line                          (https://rdf.bg/cis2doc/index.html?topic=internalGetInstanceFromP21Line&lang=CS64)
 		///
 		///	Returns an instance based on the model and STEP/Express ID
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalGetInstanceFromP21Line")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetInstanceFromP21Line")]
 		public static extern int_t internalGetInstanceFromP21Line(int_t model, Int64 P21Line);
 
 		/// <summary>
-		///		internalGetXMLID                                        (https://rdf.bg/stepdoc/index.html?topic=internalGetXMLID&lang=CS64)
+		///		internalGetXMLID                                        (https://rdf.bg/cis2doc/index.html?topic=internalGetXMLID&lang=CS64)
 		///
 		///	In case an XML file is loaded the XML ID values are kept in memory and can be retrieved through this API call.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalGetXMLID")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetXMLID")]
 		public static extern IntPtr internalGetXMLID(int_t instance, out IntPtr XMLID);
 
 		public static string internalGetXMLID(int_t instance)
@@ -4848,7 +4848,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		setStringUnicode                                        (https://rdf.bg/stepdoc/index.html?topic=setStringUnicode&lang=CS64)
+		///		setStringUnicode                                        (https://rdf.bg/cis2doc/index.html?topic=setStringUnicode&lang=CS64)
 		///
 		///	Set mode of interpretation for arguments of type char*
 		///		0 - char* (default)
@@ -4856,57 +4856,57 @@ namespace RDF
 		///		2 - char16_t*
 		///		4 - char32_t*
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setStringUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "setStringUnicode")]
 		public static extern int_t setStringUnicode(int_t unicode);
 
 		/// <summary>
-		///		getStringUnicode                                        (https://rdf.bg/stepdoc/index.html?topic=getStringUnicode&lang=CS64)
+		///		getStringUnicode                                        (https://rdf.bg/cis2doc/index.html?topic=getStringUnicode&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getStringUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "getStringUnicode")]
 		public static extern int_t getStringUnicode();
 
 		/// <summary>
-		///		engiSetStringEncoding                                   (https://rdf.bg/stepdoc/index.html?topic=engiSetStringEncoding&lang=CS64)
+		///		engiSetStringEncoding                                   (https://rdf.bg/cis2doc/index.html?topic=engiSetStringEncoding&lang=CS64)
 		///
 		///	Sets encoding for sdaiSTRING data type in put and get functions
 		///	if model is NULL it will set codepage for models, created after the call or for contexts when model is not known
 		///	returns 1 when successful of 0 when fails.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiSetStringEncoding")]
+		[DllImport(libcis2engine, EntryPoint = "engiSetStringEncoding")]
 		public static extern int_t engiSetStringEncoding(int_t model, byte encoding);
 
 		/// <summary>
-		///		setFilter                                               (https://rdf.bg/stepdoc/index.html?topic=setFilter&lang=CS64)
+		///		setFilter                                               (https://rdf.bg/cis2doc/index.html?topic=setFilter&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setFilter")]
+		[DllImport(libcis2engine, EntryPoint = "setFilter")]
 		public static extern void setFilter(int_t model, int_t setting, int_t mask);
 
 		/// <summary>
-		///		getFilter                                               (https://rdf.bg/stepdoc/index.html?topic=getFilter&lang=CS64)
+		///		getFilter                                               (https://rdf.bg/cis2doc/index.html?topic=getFilter&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getFilter")]
+		[DllImport(libcis2engine, EntryPoint = "getFilter")]
 		public static extern int_t getFilter(int_t model, int_t mask);
 
 		/// <summary>
-		///		setSerialization                                        (https://rdf.bg/stepdoc/index.html?topic=setSerialization&lang=CS64)
+		///		setSerialization                                        (https://rdf.bg/cis2doc/index.html?topic=setSerialization&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setSerialization")]
+		[DllImport(libcis2engine, EntryPoint = "setSerialization")]
 		public static extern void setSerialization(int_t model, int_t setting, int_t mask);
 
 		/// <summary>
-		///		getSerialization                                        (https://rdf.bg/stepdoc/index.html?topic=getSerialization&lang=CS64)
+		///		getSerialization                                        (https://rdf.bg/cis2doc/index.html?topic=getSerialization&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getSerialization")]
+		[DllImport(libcis2engine, EntryPoint = "getSerialization")]
 		public static extern int_t getSerialization(int_t model, int_t mask);
 
 		//
@@ -4914,15 +4914,15 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		xxxxGetEntityAndSubTypesExtent                          (https://rdf.bg/stepdoc/index.html?topic=xxxxGetEntityAndSubTypesExtent&lang=CS64)
+		///		xxxxGetEntityAndSubTypesExtent                          (https://rdf.bg/cis2doc/index.html?topic=xxxxGetEntityAndSubTypesExtent&lang=CS64)
 		///
 		///	Model input parameter is irrelevant, but is required for backwards compatibility.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetEntityAndSubTypesExtent")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtent")]
 		public static extern int_t xxxxGetEntityAndSubTypesExtent(int_t model, int_t entity);
 
 		/// <summary>
-		///		xxxxGetEntityAndSubTypesExtentBN                        (https://rdf.bg/stepdoc/index.html?topic=xxxxGetEntityAndSubTypesExtentBN&lang=CS64)
+		///		xxxxGetEntityAndSubTypesExtentBN                        (https://rdf.bg/cis2doc/index.html?topic=xxxxGetEntityAndSubTypesExtentBN&lang=CS64)
 		///
 		///	Technically xxxxGetEntityAndSubTypesExtentBN will transform into the following call
 		///		xxxxGetEntityAndSubTypesExtent(
@@ -4933,57 +4933,57 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
 		public static extern int_t xxxxGetEntityAndSubTypesExtentBN(int_t model, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetEntityAndSubTypesExtentBN")]
 		public static extern int_t xxxxGetEntityAndSubTypesExtentBN(int_t model, byte[] entityName);
 
 		/// <summary>
-		///		xxxxGetAllInstances                                     (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAllInstances&lang=CS64)
+		///		xxxxGetAllInstances                                     (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAllInstances&lang=CS64)
 		///
 		///	This call returns an aggregation containing all instances.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetAllInstances")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAllInstances")]
 		public static extern int_t xxxxGetAllInstances(int_t model);
 
 		/// <summary>
-		///		xxxxGetInstancesUsing                                   (https://rdf.bg/stepdoc/index.html?topic=xxxxGetInstancesUsing&lang=CS64)
+		///		xxxxGetInstancesUsing                                   (https://rdf.bg/cis2doc/index.html?topic=xxxxGetInstancesUsing&lang=CS64)
 		///
 		///	This call returns an aggregation containing all instances referencing the given instance.
 		///
 		///	note: this is independent from if there are inverse relations defining such an aggregation or parts of it.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetInstancesUsing")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetInstancesUsing")]
 		public static extern int_t xxxxGetInstancesUsing(int_t instance);
 
 		/// <summary>
-		///		xxxxDeleteFromAggregation                               (https://rdf.bg/stepdoc/index.html?topic=xxxxDeleteFromAggregation&lang=CS64)
+		///		xxxxDeleteFromAggregation                               (https://rdf.bg/cis2doc/index.html?topic=xxxxDeleteFromAggregation&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxDeleteFromAggregation")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxDeleteFromAggregation")]
 		public static extern int_t xxxxDeleteFromAggregation(int_t instance, int_t aggregate, int_t elementIndex);
 
 		/// <summary>
-		///		xxxxGetAttrDefinitionByValue                            (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrDefinitionByValue&lang=CS64)
+		///		xxxxGetAttrDefinitionByValue                            (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrDefinitionByValue&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetAttrDefinitionByValue")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrDefinitionByValue")]
 		public static extern int_t xxxxGetAttrDefinitionByValue(int_t instance, out IntPtr value);
 
 		/// <summary>
-		///		iterateOverInstances                                    (https://rdf.bg/stepdoc/index.html?topic=iterateOverInstances&lang=CS64)
+		///		iterateOverInstances                                    (https://rdf.bg/cis2doc/index.html?topic=iterateOverInstances&lang=CS64)
 		///
 		///	This function iterates over all available instances loaded in memory, it is the fastest way to find all instances.
 		///	Argument entity and entityName are both optional and if non-zero are filled with respectively the entity handle and entity name as char array.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "iterateOverInstances")]
+		[DllImport(libcis2engine, EntryPoint = "iterateOverInstances")]
 		public static extern int_t iterateOverInstances(int_t model, int_t instance, out int_t entity, out IntPtr entityName);
 
 		/// <summary>
-		///		sdaiGetAggrByIterator                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrByIterator&lang=CS64)
+		///		sdaiGetAggrByIterator                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiGetAggrByIterator&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to get and
 		///	value argument where the caller should provide a buffer, and the function will write the result to.
@@ -5009,47 +5009,47 @@ namespace RDF
 		///	valueType				C/C++															C#
 		///
 		///	sdaiINTEGER				int_t val;														int_t val;
-		///							sdaiGetAggrByIterator (iterator, sdaiINTEGER, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiINTEGER, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiINTEGER, &val);			CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiINTEGER, out val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val;														double val;
-		///							sdaiGetAggrByIterator (iterator, sdaiREAL, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiREAL, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiREAL, &val);				CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiREAL, out val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val;												bool val;
-		///							sdaiGetAggrByIterator (iterator, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiBOOLEAN, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiBOOLEAN, &val);			CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiBOOLEAN, out val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val;												string val;
-		///							sdaiGetAggrByIterator (iterator, sdaiLOGICAL, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiLOGICAL, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiLOGICAL, &val);			CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiLOGICAL, out val);
 		///
 		///	sdaiENUM				const TCHAR* val;												string val;
-		///							sdaiGetAggrByIterator (iterator, sdaiENUM, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiENUM, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiENUM, &val);				CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiENUM, out val);
 		///
 		///	sdaiBINARY				const TCHAR* val;												string val;
-		///							sdaiGetAggrByIterator (iterator, sdaiBINARY, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiBINARY, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiBINARY, &val);				CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiBINARY, out val);
 		///
 		///	sdaiSTRING				const char* val;												string val;
-		///							sdaiGetAggrByIterator (iterator, sdaiSTRING, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiSTRING, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiSTRING, &val);				CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiSTRING, out val);
 		///
 		///	sdaiUNICODE				const wchar_t* val;												string val;
-		///							sdaiGetAggrByIterator (iterator, sdaiUNICODE, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiUNICODE, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiUNICODE, &val);			CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiUNICODE, out val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val;												string val;
-		///							sdaiGetAggrByIterator (iterator, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiEXPRESSSTRING, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiEXPRESSSTRING, &val);		CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiEXPRESSSTRING, out val);
 		///
 		///	sdaiINSTANCE			SdaiInstance val;												int_t val;
-		///							sdaiGetAggrByIterator (iterator, sdaiINSTANCE, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiINSTANCE, out val);
+		///							sdaiGetAggrByIterator (iterator, sdaiINSTANCE, &val);			CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiINSTANCE, out val);
 		///
 		///	sdaiAGGR				SdaiAggr aggr;													int_t aggr;
-		///							sdaiGetAggrByIterator (iterator, sdaiAGGR, &aggr);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiAGGR, out aggr);
+		///							sdaiGetAggrByIterator (iterator, sdaiAGGR, &aggr);				CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiAGGR, out aggr);
 		///
-		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = STEPEngine.sdaiCreateEmptyADB();
-		///							sdaiGetAggrByIterator (iterator, sdaiADB, adb);					STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiADB, adb);
+		///	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = CIS2Engine.sdaiCreateEmptyADB();
+		///							sdaiGetAggrByIterator (iterator, sdaiADB, adb);					CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiADB, adb);
 		///							...																...
-		///							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional							CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///							SdaiADB adb = nullptr;											int_t adb = 0;	//	it is important to initialize
-		///							sdaiGetAggrByIterator (iterator, sdaiADB, &adb);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiADB, out adb);
+		///							sdaiGetAggrByIterator (iterator, sdaiADB, &adb);				CIS2Engine.sdaiGetAggrByIterator (iterator, CIS2Engine.sdaiADB, out adb);
 		///							...																...
-		///							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
+		///							sdaiDeleteADB (adb);	//	optional							CIS2Engine.sdaiDeleteADB (adb);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -5076,16 +5076,16 @@ namespace RDF
 		///
 		///	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern int_t sdaiGetAggrByIterator(int_t iterator, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern int_t sdaiGetAggrByIterator(int_t iterator, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern int_t sdaiGetAggrByIterator(int_t iterator, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiGetAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetAggrByIterator")]
 		public static extern int_t sdaiGetAggrByIterator(int_t iterator, int_t valueType, out IntPtr value);
 
 		public static int_t sdaiGetAggrByIterator(int_t iterator, int_t valueType, out string value)
@@ -5106,7 +5106,7 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		sdaiPutAggrByIterator                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAggrByIterator&lang=CS64)
+		///		sdaiPutAggrByIterator                                   (https://rdf.bg/cis2doc/index.html?topic=sdaiPutAggrByIterator&lang=CS64)
 		///
 		///	valueType argument to specify what type of data caller wants to put
 		///	Table 1 shows type of buffer the caller should provide depending on the valueType for sdaiPutAggrByIterator, and it works similarly for all put-functions.
@@ -5119,45 +5119,45 @@ namespace RDF
 		///	valueType				C/C++														C#
 		///
 		///	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-		///							sdaiPutAggrByIterator (iterator, sdaiINTEGER, &val);		STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiINTEGER, ref val);
+		///							sdaiPutAggrByIterator (iterator, sdaiINTEGER, &val);		CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiINTEGER, ref val);
 		///
 		///	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-		///							sdaiPutAggrByIterator (iterator, sdaiREAL, &val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiREAL, ref val);
+		///							sdaiPutAggrByIterator (iterator, sdaiREAL, &val);			CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiREAL, ref val);
 		///
 		///	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-		///							sdaiPutAggrByIterator (iterator, sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiBOOLEAN, ref val);
+		///							sdaiPutAggrByIterator (iterator, sdaiBOOLEAN, &val);		CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiBOOLEAN, ref val);
 		///
 		///	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-		///							sdaiPutAggrByIterator (iterator, sdaiLOGICAL, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiLOGICAL, val);
+		///							sdaiPutAggrByIterator (iterator, sdaiLOGICAL, val);			CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiLOGICAL, val);
 		///
 		///	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-		///							sdaiPutAggrByIterator (iterator, sdaiENUM, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiENUM, val);
+		///							sdaiPutAggrByIterator (iterator, sdaiENUM, val);			CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiENUM, val);
 		///
 		///	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-		///							sdaiPutAggrByIterator (iterator, sdaiBINARY, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiBINARY, val);
+		///							sdaiPutAggrByIterator (iterator, sdaiBINARY, val);			CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiBINARY, val);
 		///
 		///	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-		///							sdaiPutAggrByIterator (iterator, sdaiSTRING, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiSTRING, val);
+		///							sdaiPutAggrByIterator (iterator, sdaiSTRING, val);			CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiSTRING, val);
 		///
 		///	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-		///							sdaiPutAggrByIterator (iterator, sdaiUNICODE, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiUNICODE, val);
+		///							sdaiPutAggrByIterator (iterator, sdaiUNICODE, val);			CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiUNICODE, val);
 		///
 		///	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-		///							sdaiPutAggrByIterator (iterator, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiEXPRESSSTRING, val);
+		///							sdaiPutAggrByIterator (iterator, sdaiEXPRESSSTRING, val);	CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiEXPRESSSTRING, val);
 		///
-		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
-		///							sdaiPutAggrByIterator (iterator, sdaiINSTANCE, val);		STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiINSTANCE, val);
+		///	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = CIS2Engine.sdaiCreateInstanceBN (model, "IFCSITE");
+		///							sdaiPutAggrByIterator (iterator, sdaiINSTANCE, val);		CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiINSTANCE, val);
 		///
 		///	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
-		///							sdaiPutAggrByIterator (iterator, sdaiAGGR, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiAGGR, val);
+		///							sdaiPutAttr (val, sdaiINSTANCE, inst);						CIS2Engine.sdaiPutAttr (val, CIS2Engine.sdaiINSTANCE, inst);
+		///							sdaiPutAggrByIterator (iterator, sdaiAGGR, val);			CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiAGGR, val);
 		///
 		///	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
-		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
-		///							sdaiPutAggrByIterator (iterator, sdaiADB, val);				STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiADB, val);	
+		///							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = CIS2Engine.sdaiCreateADB (CIS2Engine.sdaiINTEGER, ref integerValue);
+		///							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					CIS2Engine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+		///							sdaiPutAggrByIterator (iterator, sdaiADB, val);				CIS2Engine.sdaiPutAggrByIterator (iterator, CIS2Engine.sdaiADB, val);	
 		///							...															...
-		///							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
+		///							sdaiDeleteADB (val);	//	optional						CIS2Engine.sdaiDeleteADB (val);	//	optional
 		///
 		///	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
 		///	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
@@ -5182,22 +5182,22 @@ namespace RDF
 		///	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
 		///	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void sdaiPutAggrByIterator(int_t iterator, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] ref bool value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void sdaiPutAggrByIterator(int_t iterator, int_t valueType, ref int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void sdaiPutAggrByIterator(int_t iterator, int_t valueType, int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void sdaiPutAggrByIterator(int_t iterator, int_t valueType, ref double value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void sdaiPutAggrByIterator(int_t iterator, int_t valueType, ref IntPtr value);
 
-		[DllImport(libstepengine, EntryPoint = "sdaiPutAggrByIterator")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiPutAggrByIterator")]
 		public static extern void sdaiPutAggrByIterator(int_t iterator, int_t valueType, byte[] value);
 
 		public static void sdaiPutAggrByIterator(int_t iterator, int_t valueType, string value)
@@ -5214,46 +5214,46 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		internalSetLink                                         (https://rdf.bg/stepdoc/index.html?topic=internalSetLink&lang=CS64)
+		///		internalSetLink                                         (https://rdf.bg/cis2doc/index.html?topic=internalSetLink&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalSetLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalSetLink")]
 		public static extern void internalSetLink(int_t instance, string attributeName, int_t linked_id);
 
-		[DllImport(libstepengine, EntryPoint = "internalSetLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalSetLink")]
 		public static extern void internalSetLink(int_t instance, byte[] attributeName, int_t linked_id);
 
 		/// <summary>
-		///		internalAddAggrLink                                     (https://rdf.bg/stepdoc/index.html?topic=internalAddAggrLink&lang=CS64)
+		///		internalAddAggrLink                                     (https://rdf.bg/cis2doc/index.html?topic=internalAddAggrLink&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalAddAggrLink")]
+		[DllImport(libcis2engine, EntryPoint = "internalAddAggrLink")]
 		public static extern void internalAddAggrLink(int_t aggregate, int_t linked_id);
 
 		/// <summary>
-		///		engiGetNotReferedAggr                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetNotReferedAggr&lang=CS64)
+		///		engiGetNotReferedAggr                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetNotReferedAggr&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetNotReferedAggr")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetNotReferedAggr")]
 		public static extern void engiGetNotReferedAggr(int_t model, out int_t value);
 
 		/// <summary>
-		///		engiGetAttributeAggr                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttributeAggr&lang=CS64)
+		///		engiGetAttributeAggr                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttributeAggr&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttributeAggr")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeAggr")]
 		public static extern void engiGetAttributeAggr(int_t instance, out int_t value);
 
 		/// <summary>
-		///		sdaiErrorQuery                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiErrorQuery&lang=CS64)
+		///		sdaiErrorQuery                                          (https://rdf.bg/cis2doc/index.html?topic=sdaiErrorQuery&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiErrorQuery")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiErrorQuery")]
 		public static extern int_t sdaiErrorQuery();
 
 		//
@@ -5261,23 +5261,23 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		InitializeMultiThreading                                (https://rdf.bg/stepdoc/index.html?topic=InitializeMultiThreading&lang=CS64)
+		///		InitializeMultiThreading                                (https://rdf.bg/cis2doc/index.html?topic=InitializeMultiThreading&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "InitializeMultiThreading")]
+		[DllImport(libcis2engine, EntryPoint = "InitializeMultiThreading")]
 		public static extern int_t InitializeMultiThreading(int_t model, int_t threadCount);
 
 		/// <summary>
-		///		CreateOwlModelMultiThreadingWrapper                     (https://rdf.bg/stepdoc/index.html?topic=CreateOwlModelMultiThreadingWrapper&lang=CS64)
+		///		CreateOwlModelMultiThreadingWrapper                     (https://rdf.bg/cis2doc/index.html?topic=CreateOwlModelMultiThreadingWrapper&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "CreateOwlModelMultiThreadingWrapper")]
+		[DllImport(libcis2engine, EntryPoint = "CreateOwlModelMultiThreadingWrapper")]
 		public static extern int_t CreateOwlModelMultiThreadingWrapper(int_t model, Int64 owlModel, int_t threadIndex);
 
 		/// <summary>
-		///		owlGetModel                                             (https://rdf.bg/stepdoc/index.html?topic=owlGetModel&lang=CS64)
+		///		owlGetModel                                             (https://rdf.bg/cis2doc/index.html?topic=owlGetModel&lang=CS64)
 		///
 		///	Returns a handle to the model within the Geometry Kernel.
 		///
@@ -5285,23 +5285,23 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP model handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlGetModel")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetModel")]
 		public static extern void owlGetModel(int_t model, out Int64 owlModel);
 
 		/// <summary>
-		///		owlConnectModel                                         (https://rdf.bg/stepdoc/index.html?topic=owlConnectModel&lang=CS64)
+		///		owlConnectModel                                         (https://rdf.bg/cis2doc/index.html?topic=owlConnectModel&lang=CS64)
 		///
 		///	By default a model for the Geometry Modelling Kernel will be created once required on-the-fly.
 		///
 		///	This call allows a user to use an existing model that will be connected. This connected model
 		///	will not be destroyed at closing of the STEP model, i.e. within sdaiCloseModel().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlConnectModel")]
+		[DllImport(libcis2engine, EntryPoint = "owlConnectModel")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool owlConnectModel(int_t model, Int64 owlModel);
 
 		/// <summary>
-		///		owlGetInstance                                          (https://rdf.bg/stepdoc/index.html?topic=owlGetInstance&lang=CS64)
+		///		owlGetInstance                                          (https://rdf.bg/cis2doc/index.html?topic=owlGetInstance&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///
@@ -5309,19 +5309,19 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlGetInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetInstance")]
 		public static extern void owlGetInstance(int_t model, int_t instance, out Int64 owlInstance);
 
 		/// <summary>
-		///		owlMaterialInstance                                     (https://rdf.bg/stepdoc/index.html?topic=owlMaterialInstance&lang=CS64)
+		///		owlMaterialInstance                                     (https://rdf.bg/cis2doc/index.html?topic=owlMaterialInstance&lang=CS64)
 		///
 		///	deprecated, if you use this call, please contact us
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlMaterialInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlMaterialInstance")]
 		public static extern void owlMaterialInstance(int_t instanceBase, int_t instanceContext, out Int64 owlInstance);
 
 		/// <summary>
-		///		owlBuildInstance                                        (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstance&lang=CS64)
+		///		owlBuildInstance                                        (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstance&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -5330,11 +5330,11 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlBuildInstance")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstance")]
 		public static extern void owlBuildInstance(int_t model, int_t instance, out Int64 owlInstance);
 
 		/// <summary>
-		///		owlBuildInstanceMT                                      (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstanceMT&lang=CS64)
+		///		owlBuildInstanceMT                                      (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstanceMT&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -5343,11 +5343,11 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlBuildInstanceMT")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceMT")]
 		public static extern Int64 owlBuildInstanceMT(int_t instance, int_t model);
 
 		/// <summary>
-		///		owlBuildInstanceInContext                               (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstanceInContext&lang=CS64)
+		///		owlBuildInstanceInContext                               (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstanceInContext&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -5356,11 +5356,11 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlBuildInstanceInContext")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceInContext")]
 		public static extern void owlBuildInstanceInContext(int_t instanceBase, int_t instanceContext, out Int64 owlInstance);
 
 		/// <summary>
-		///		owlBuildInstanceInContextMT                             (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstanceInContextMT&lang=CS64)
+		///		owlBuildInstanceInContextMT                             (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstanceInContextMT&lang=CS64)
 		///
 		///	Returns a handle to the instance representing the head of design tree within the Geometry Kernel.
 		///	If no design tree is created yet it will be created on-the-fly.
@@ -5369,141 +5369,141 @@ namespace RDF
 		///		  within the Geometry Kernel. All Geometry Kernel calls can be called with the STEP instance handle also,
 		///		  however most correct would be to get and use the Geometry Kernel handle.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlBuildInstanceInContextMT")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstanceInContextMT")]
 		public static extern Int64 owlBuildInstanceInContextMT(int_t instanceBase, int_t instanceContext, int_t model);
 
 		/// <summary>
-		///		engiInstanceUsesSegmentation                            (https://rdf.bg/stepdoc/index.html?topic=engiInstanceUsesSegmentation&lang=CS64)
+		///		engiInstanceUsesSegmentation                            (https://rdf.bg/cis2doc/index.html?topic=engiInstanceUsesSegmentation&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiInstanceUsesSegmentation")]
+		[DllImport(libcis2engine, EntryPoint = "engiInstanceUsesSegmentation")]
 		[return: MarshalAs(UnmanagedType.U1)]
 		public static extern bool engiInstanceUsesSegmentation(int_t instance);
 
 		/// <summary>
-		///		owlBuildInstances                                       (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstances&lang=CS64)
+		///		owlBuildInstances                                       (https://rdf.bg/cis2doc/index.html?topic=owlBuildInstances&lang=CS64)
 		///
 		///	deprecated, if you use this call, please contact us
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlBuildInstances")]
+		[DllImport(libcis2engine, EntryPoint = "owlBuildInstances")]
 		public static extern void owlBuildInstances(int_t model, int_t instance, out Int64 owlInstanceComplete, out Int64 owlInstanceSolids, out Int64 owlInstanceVoids);
 
 		/// <summary>
-		///		owlGetMappedItem                                        (https://rdf.bg/stepdoc/index.html?topic=owlGetMappedItem&lang=CS64)
+		///		owlGetMappedItem                                        (https://rdf.bg/cis2doc/index.html?topic=owlGetMappedItem&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "owlGetMappedItem")]
+		[DllImport(libcis2engine, EntryPoint = "owlGetMappedItem")]
 		public static extern void owlGetMappedItem(int_t model, int_t instance, out Int64 owlInstance, out double transformationMatrix);
 
 		/// <summary>
-		///		getInstanceDerivedPropertiesInModelling                 (https://rdf.bg/stepdoc/index.html?topic=getInstanceDerivedPropertiesInModelling&lang=CS64)
+		///		getInstanceDerivedPropertiesInModelling                 (https://rdf.bg/cis2doc/index.html?topic=getInstanceDerivedPropertiesInModelling&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getInstanceDerivedPropertiesInModelling")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedPropertiesInModelling")]
 		public static extern int_t getInstanceDerivedPropertiesInModelling(int_t model, int_t instance, out double height, out double width, out double thickness);
 
 		/// <summary>
-		///		getInstanceDerivedBoundingBox                           (https://rdf.bg/stepdoc/index.html?topic=getInstanceDerivedBoundingBox&lang=CS64)
+		///		getInstanceDerivedBoundingBox                           (https://rdf.bg/cis2doc/index.html?topic=getInstanceDerivedBoundingBox&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getInstanceDerivedBoundingBox")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedBoundingBox")]
 		public static extern int_t getInstanceDerivedBoundingBox(int_t model, int_t instance, out double Ox, out double Oy, out double Oz, out double Vx, out double Vy, out double Vz);
 
 		/// <summary>
-		///		getInstanceTransformationMatrix                         (https://rdf.bg/stepdoc/index.html?topic=getInstanceTransformationMatrix&lang=CS64)
+		///		getInstanceTransformationMatrix                         (https://rdf.bg/cis2doc/index.html?topic=getInstanceTransformationMatrix&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getInstanceTransformationMatrix")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceTransformationMatrix")]
 		public static extern int_t getInstanceTransformationMatrix(int_t model, int_t instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44);
 
 		/// <summary>
-		///		getInstanceDerivedTransformationMatrix                  (https://rdf.bg/stepdoc/index.html?topic=getInstanceDerivedTransformationMatrix&lang=CS64)
+		///		getInstanceDerivedTransformationMatrix                  (https://rdf.bg/cis2doc/index.html?topic=getInstanceDerivedTransformationMatrix&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getInstanceDerivedTransformationMatrix")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceDerivedTransformationMatrix")]
 		public static extern int_t getInstanceDerivedTransformationMatrix(int_t model, int_t instance, out double _11, out double _12, out double _13, out double _14, out double _21, out double _22, out double _23, out double _24, out double _31, out double _32, out double _33, out double _34, out double _41, out double _42, out double _43, out double _44);
 
 		/// <summary>
-		///		internalGetBoundingBox                                  (https://rdf.bg/stepdoc/index.html?topic=internalGetBoundingBox&lang=CS64)
+		///		internalGetBoundingBox                                  (https://rdf.bg/cis2doc/index.html?topic=internalGetBoundingBox&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalGetBoundingBox")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetBoundingBox")]
 		public static extern int_t internalGetBoundingBox(int_t model, int_t instance);
 
 		/// <summary>
-		///		internalGetCenter                                       (https://rdf.bg/stepdoc/index.html?topic=internalGetCenter&lang=CS64)
+		///		internalGetCenter                                       (https://rdf.bg/cis2doc/index.html?topic=internalGetCenter&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "internalGetCenter")]
+		[DllImport(libcis2engine, EntryPoint = "internalGetCenter")]
 		public static extern int_t internalGetCenter(int_t model, int_t instance);
 
 		/// <summary>
-		///		getRootAxis2Placement                                   (https://rdf.bg/stepdoc/index.html?topic=getRootAxis2Placement&lang=CS64)
+		///		getRootAxis2Placement                                   (https://rdf.bg/cis2doc/index.html?topic=getRootAxis2Placement&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getRootAxis2Placement")]
+		[DllImport(libcis2engine, EntryPoint = "getRootAxis2Placement")]
 		public static extern int_t getRootAxis2Placement(int_t model, [param: MarshalAs(UnmanagedType.U1)] bool exclusiveIfHasGeometry);
 
 		/// <summary>
-		///		getGlobalPlacement                                      (https://rdf.bg/stepdoc/index.html?topic=getGlobalPlacement&lang=CS64)
+		///		getGlobalPlacement                                      (https://rdf.bg/cis2doc/index.html?topic=getGlobalPlacement&lang=CS64)
 		///
 		///	The call getGlobalPlacement is meant to be used together with setGlobalPlacement(..) and allows you to get and adjust the placement of a model.
 		///	This is all done semantically, i.e. it can be seen as a derived call representing a small SDAI function adjust (in case of set) the
 		///	origin of a model. 
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "getGlobalPlacement")]
 		public static extern int_t getGlobalPlacement(int_t model, out double origin);
 
-		[DllImport(libstepengine, EntryPoint = "getGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "getGlobalPlacement")]
 		public static extern int_t getGlobalPlacement(int_t model, [Out] double[] origin);
 
 		/// <summary>
-		///		setGlobalPlacement                                      (https://rdf.bg/stepdoc/index.html?topic=setGlobalPlacement&lang=CS64)
+		///		setGlobalPlacement                                      (https://rdf.bg/cis2doc/index.html?topic=setGlobalPlacement&lang=CS64)
 		///
 		///	The call setGlobalPlacement allows you to adjust the placement of a model.
 		///	This is all done semantically, i.e. it can be seen as a derived call representing a small SDAI function adjust the origin of a model. 
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "setGlobalPlacement")]
 		public static extern int_t setGlobalPlacement(int_t model, ref double origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation);
 
-		[DllImport(libstepengine, EntryPoint = "setGlobalPlacement")]
+		[DllImport(libcis2engine, EntryPoint = "setGlobalPlacement")]
 		public static extern int_t setGlobalPlacement(int_t model, double[] origin, [param: MarshalAs(UnmanagedType.U1)] bool includeRotation);
 
 		/// <summary>
-		///		getTimeStamp                                            (https://rdf.bg/stepdoc/index.html?topic=getTimeStamp&lang=CS64)
+		///		getTimeStamp                                            (https://rdf.bg/cis2doc/index.html?topic=getTimeStamp&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getTimeStamp")]
+		[DllImport(libcis2engine, EntryPoint = "getTimeStamp")]
 		public static extern int_t getTimeStamp(int_t model);
 
 		/// <summary>
-		///		setInstanceReference                                    (https://rdf.bg/stepdoc/index.html?topic=setInstanceReference&lang=CS64)
+		///		setInstanceReference                                    (https://rdf.bg/cis2doc/index.html?topic=setInstanceReference&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setInstanceReference")]
+		[DllImport(libcis2engine, EntryPoint = "setInstanceReference")]
 		public static extern int_t setInstanceReference(int_t instance, int_t value);
 
 		/// <summary>
-		///		getInstanceReference                                    (https://rdf.bg/stepdoc/index.html?topic=getInstanceReference&lang=CS64)
+		///		getInstanceReference                                    (https://rdf.bg/cis2doc/index.html?topic=getInstanceReference&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getInstanceReference")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceReference")]
 		public static extern int_t getInstanceReference(int_t instance);
 
 		/// <summary>
-		///		inferenceInstance                                       (https://rdf.bg/stepdoc/index.html?topic=inferenceInstance&lang=CS64)
+		///		inferenceInstance                                       (https://rdf.bg/cis2doc/index.html?topic=inferenceInstance&lang=CS64)
 		///
 		///	This call allows certain constructs to complete implicitly already available data.
 		///	Specifically for IFC4.3 and higher calls using the instances of the following entities are supported:
@@ -5515,15 +5515,15 @@ namespace RDF
 		///		IfcLinearPlacement => in case CartesianPosition is empty the internally calculated matrix will be
 		///							  represented as an IfcAxis2Placement
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "inferenceInstance")]
+		[DllImport(libcis2engine, EntryPoint = "inferenceInstance")]
 		public static extern int_t inferenceInstance(int_t instance);
 
 		/// <summary>
-		///		sdaiValidateSchemaInstance                              (https://rdf.bg/stepdoc/index.html?topic=sdaiValidateSchemaInstance&lang=CS64)
+		///		sdaiValidateSchemaInstance                              (https://rdf.bg/cis2doc/index.html?topic=sdaiValidateSchemaInstance&lang=CS64)
 		///
 		///	...
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiValidateSchemaInstance")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiValidateSchemaInstance")]
 		public static extern int_t sdaiValidateSchemaInstance(int_t instance);
 
 		//
@@ -5531,91 +5531,91 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		engiGetAggrUnknownElement                               (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrUnknownElement&lang=CS64)
+		///		engiGetAggrUnknownElement                               (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrUnknownElement&lang=CS64)
 		///
 		///	This call is deprecated, please use engiGetAggrType, the index is irrelevant.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern int_t engiGetAggrUnknownElement(int_t aggregate, int_t elementIndex, out int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern int_t engiGetAggrUnknownElement(int_t aggregate, int_t elementIndex, out int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern int_t engiGetAggrUnknownElement(int_t aggregate, int_t elementIndex, out int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrUnknownElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrUnknownElement")]
 		public static extern int_t engiGetAggrUnknownElement(int_t aggregate, int_t elementIndex, out int_t valueType, out IntPtr value);
 
 		/// <summary>
-		///		engiGetEntityAttributeByIndex                           (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeByIndex&lang=CS64)
+		///		engiGetEntityAttributeByIndex                           (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeByIndex&lang=CS64)
 		///
 		///	Return attribute definition from attribute index.
 		///
 		///	This call is deprecated, use SdaiAttr or attribute name as primary data and engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityAttributeByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeByIndex")]
 		public static extern int_t engiGetEntityAttributeByIndex(int_t entity, int_t index, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		/// <summary>
-		///		iterateOverProperties                                   (https://rdf.bg/stepdoc/index.html?topic=iterateOverProperties&lang=CS64)
+		///		iterateOverProperties                                   (https://rdf.bg/cis2doc/index.html?topic=iterateOverProperties&lang=CS64)
 		///
 		///	This function iterated over all available attributes of a specific given entity.
 		///	This call is typically used in combination with iterateOverInstances(..).
 		///
 		///	This call is deprecated, use engiGetEntityAttributeByIterator.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "iterateOverProperties")]
+		[DllImport(libcis2engine, EntryPoint = "iterateOverProperties")]
 		public static extern int_t iterateOverProperties(int_t entity, int_t index);
 
 		/// <summary>
-		///		engiGetEntityAttributeIndex                             (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeIndex&lang=CS64)
+		///		engiGetEntityAttributeIndex                             (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeIndex&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityAttributeIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndex")]
 		public static extern int_t engiGetEntityAttributeIndex(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityAttributeIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndex")]
 		public static extern int_t engiGetEntityAttributeIndex(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiGetEntityAttributeIndexEx                           (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeIndexEx&lang=CS64)
+		///		engiGetEntityAttributeIndexEx                           (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityAttributeIndexEx&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityAttributeIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndexEx")]
 		public static extern int_t engiGetEntityAttributeIndexEx(int_t entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityAttributeIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityAttributeIndexEx")]
 		public static extern int_t engiGetEntityAttributeIndexEx(int_t entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		/// <summary>
-		///		engiGetEntityArgumentName                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgumentName&lang=CS64)
+		///		engiGetEntityArgumentName                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgumentName&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributeByIterator, engiGetAttrName.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityArgumentName")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentName")]
 		public static extern IntPtr engiGetEntityArgumentName(int_t entity, int_t index, int_t valueType, out IntPtr attributeName);
 
 		/// <summary>
-		///		engiGetEntityArgumentType                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgumentType&lang=CS64)
+		///		engiGetEntityArgumentType                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgumentType&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributeByIterator, engiGetAttrType.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityArgumentType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentType")]
 		public static extern void engiGetEntityArgumentType(int_t entity, int_t index, out int_t attributeType);
 
 		/// <summary>
-		///		engiGetAttrOptional                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrOptional&lang=CS64)
+		///		engiGetAttrOptional                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrOptional&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrOptional(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrOptional")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptional")]
 		public static extern int_t engiGetAttrOptional(int_t attribute);
 
 		/// <summary>
-		///		engiGetAttrOptionalBN                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrOptionalBN&lang=CS64)
+		///		engiGetAttrOptionalBN                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrOptionalBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrOptionalBN(..) instead.
 		///
@@ -5627,22 +5627,22 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptionalBN")]
 		public static extern int_t engiGetAttrOptionalBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrOptionalBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrOptionalBN")]
 		public static extern int_t engiGetAttrOptionalBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiGetAttrInverse                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrInverse&lang=CS64)
+		///		engiGetAttrInverse                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrInverse&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrInverse(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverse")]
 		public static extern int_t engiGetAttrInverse(int_t attribute);
 
 		/// <summary>
-		///		engiGetAttrInverseBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrInverseBN&lang=CS64)
+		///		engiGetAttrInverseBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrInverseBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrInverseBN(..) instead.
 		///
@@ -5654,30 +5654,30 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverseBN")]
 		public static extern int_t engiGetAttrInverseBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrInverseBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrInverseBN")]
 		public static extern int_t engiGetAttrInverseBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiAttrIsInverse                                       (https://rdf.bg/stepdoc/index.html?topic=engiAttrIsInverse&lang=CS64)
+		///		engiAttrIsInverse                                       (https://rdf.bg/cis2doc/index.html?topic=engiAttrIsInverse&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsAttrInverse(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiAttrIsInverse")]
+		[DllImport(libcis2engine, EntryPoint = "engiAttrIsInverse")]
 		public static extern int_t engiAttrIsInverse(int_t attribute);
 
 		/// <summary>
-		///		engiGetAttrDomain                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomain&lang=CS64)
+		///		engiGetAttrDomain                                       (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomain&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrDomainName(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDomain")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomain")]
 		public static extern IntPtr engiGetAttrDomain(int_t attribute, out IntPtr domainName);
 
 		/// <summary>
-		///		engiGetAttrDomainBN                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomainBN&lang=CS64)
+		///		engiGetAttrDomainBN                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrDomainBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrDomainNameBN(..) instead.
 		///
@@ -5690,22 +5690,22 @@ namespace RDF
 		///				domainName
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDomainBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainBN")]
 		public static extern IntPtr engiGetAttrDomainBN(int_t entity, string attributeName, out IntPtr domainName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrDomainBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrDomainBN")]
 		public static extern IntPtr engiGetAttrDomainBN(int_t entity, byte[] attributeName, out IntPtr domainName);
 
 		/// <summary>
-		///		engiGetEntityIsAbstract                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityIsAbstract&lang=CS64)
+		///		engiGetEntityIsAbstract                                 (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityIsAbstract&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsEntityAbstract(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityIsAbstract")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstract")]
 		public static extern int_t engiGetEntityIsAbstract(int_t entity);
 
 		/// <summary>
-		///		engiGetEntityIsAbstractBN                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityIsAbstractBN&lang=CS64)
+		///		engiGetEntityIsAbstractBN                               (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityIsAbstractBN&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiIsEntityAbstractBN(..) instead.
 		///
@@ -5717,70 +5717,70 @@ namespace RDF
 		///					)
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityIsAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstractBN")]
 		public static extern int_t engiGetEntityIsAbstractBN(int_t model, string entityName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityIsAbstractBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityIsAbstractBN")]
 		public static extern int_t engiGetEntityIsAbstractBN(int_t model, byte[] entityName);
 
 		/// <summary>
-		///		engiGetAttributeTraits                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttributeTraits&lang=CS64)
+		///		engiGetAttributeTraits                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttributeTraits&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrTraits(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttributeTraits")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeTraits")]
 		public static extern void engiGetAttributeTraits(int_t attribute, out IntPtr name, out int_t definingEntity, [param: MarshalAs(UnmanagedType.U1)] out bool isExplicit, [param: MarshalAs(UnmanagedType.U1)] out bool isInverse, out enum_express_data_type attrType, out int_t domainEntity, out int_t aggregationDefinition, [param: MarshalAs(UnmanagedType.U1)] out bool isOptional);
 
 		/// <summary>
-		///		engiGetEntityNoArguments                                (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoArguments&lang=CS64)
+		///		engiGetEntityNoArguments                                (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityNoArguments&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetEntityNoAttributes(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityNoArguments")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityNoArguments")]
 		public static extern int_t engiGetEntityNoArguments(int_t entity);
 
 		/// <summary>
-		///		engiGetArgumentType                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetArgumentType&lang=CS64)
+		///		engiGetArgumentType                                     (https://rdf.bg/cis2doc/index.html?topic=engiGetArgumentType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetArgumentType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetArgumentType")]
 		public static extern int_t engiGetArgumentType(int_t attribute);
 
 		/// <summary>
-		///		engiGetAttributeType                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttributeType&lang=CS64)
+		///		engiGetAttributeType                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttributeType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttributeType")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttributeType")]
 		public static extern int_t engiGetAttributeType(int_t attribute);
 
 		/// <summary>
-		///		engiGetEntityArgumentIndex                              (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgumentIndex&lang=CS64)
+		///		engiGetEntityArgumentIndex                              (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgumentIndex&lang=CS64)
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityArgumentIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentIndex")]
 		public static extern int_t engiGetEntityArgumentIndex(int_t entity, string argumentName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityArgumentIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgumentIndex")]
 		public static extern int_t engiGetEntityArgumentIndex(int_t entity, byte[] argumentName);
 
 		/// <summary>
-		///		engiGetAggrElement                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrElement&lang=CS64)
+		///		engiGetAggrElement                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAggrElement&lang=CS64)
 		///
 		///	This call is deprecated, please use call sdaiGetAggrByIndex(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern int_t engiGetAggrElement(int_t aggregate, int_t index, int_t valueType, [param: MarshalAs(UnmanagedType.U1)] out bool value);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern int_t engiGetAggrElement(int_t aggregate, int_t index, int_t valueType, out int_t value);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern int_t engiGetAggrElement(int_t aggregate, int_t index, int_t valueType, out double value);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAggrElement")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAggrElement")]
 		public static extern int_t engiGetAggrElement(int_t aggregate, int_t index, int_t valueType, out IntPtr value);
 
 		public static int_t engiGetAggrElement(int_t aggregate, int_t index, int_t valueType, out string value)
@@ -5801,22 +5801,22 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetEntityArgument                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgument&lang=CS64)
+		///		engiGetEntityArgument                                   (https://rdf.bg/cis2doc/index.html?topic=engiGetEntityArgument&lang=CS64)
 		///
 		///	This call is deprecated, please use call sdaiGetAttrDefinition(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityArgument")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgument")]
 		public static extern int_t engiGetEntityArgument(int_t entity, string argumentName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetEntityArgument")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetEntityArgument")]
 		public static extern int_t engiGetEntityArgument(int_t entity, byte[] argumentName);
 
 		/// <summary>
-		///		sdaiGetADBTypePathx                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBTypePathx&lang=CS64)
+		///		sdaiGetADBTypePathx                                     (https://rdf.bg/cis2doc/index.html?topic=sdaiGetADBTypePathx&lang=CS64)
 		///
 		///	This call is deprecated, please use call sdaiGetADBTypePath(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiGetADBTypePathx")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiGetADBTypePathx")]
 		public static extern IntPtr sdaiGetADBTypePathx(int_t ADB, int_t typeNameNumber, out IntPtr path);
 
 		public static string sdaiGetADBTypePathx(int_t ADB, int_t typeNameNumber)
@@ -5829,34 +5829,34 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		xxxxOpenModelByStream                                   (https://rdf.bg/stepdoc/index.html?topic=xxxxOpenModelByStream&lang=CS64)
+		///		xxxxOpenModelByStream                                   (https://rdf.bg/cis2doc/index.html?topic=xxxxOpenModelByStream&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiOpenModelByStream(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxOpenModelByStream")]
 		public static extern int_t xxxxOpenModelByStream(int_t repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, string schemaName);
 
-		[DllImport(libstepengine, EntryPoint = "xxxxOpenModelByStream")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxOpenModelByStream")]
 		public static extern int_t xxxxOpenModelByStream(int_t repository, [MarshalAs(UnmanagedType.FunctionPtr)] ReadCallBackFunction callback, byte[] schemaName);
 
 		/// <summary>
-		///		sdaiplusGetAggregationType                              (https://rdf.bg/stepdoc/index.html?topic=sdaiplusGetAggregationType&lang=CS64)
+		///		sdaiplusGetAggregationType                              (https://rdf.bg/cis2doc/index.html?topic=sdaiplusGetAggregationType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "sdaiplusGetAggregationType")]
+		[DllImport(libcis2engine, EntryPoint = "sdaiplusGetAggregationType")]
 		public static extern int_t sdaiplusGetAggregationType(int_t instance, int_t aggregate);
 
 		/// <summary>
-		///		xxxxGetAttrType                                         (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrType&lang=CS64)
+		///		xxxxGetAttrType                                         (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrType&lang=CS64)
 		///
 		///	This call is deprecated, please use call engiGetAttrType(..) instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetAttrType")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrType")]
 		public static extern int_t xxxxGetAttrType(int_t instance, int_t attribute, out IntPtr attributeType);
 
 		/// <summary>
-		///		xxxxGetAttrTypeBN                                       (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrTypeBN&lang=CS64)
+		///		xxxxGetAttrTypeBN                                       (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrTypeBN&lang=CS64)
 		///
 		///	This call is deprecated, please use calls engiGetAttrTypeBN(..) instead.
 		///
@@ -5872,33 +5872,33 @@ namespace RDF
 		///				attributeType
 		///			);
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrTypeBN")]
 		public static extern int_t xxxxGetAttrTypeBN(int_t instance, string attributeName, out IntPtr attributeType);
 
-		[DllImport(libstepengine, EntryPoint = "xxxxGetAttrTypeBN")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrTypeBN")]
 		public static extern int_t xxxxGetAttrTypeBN(int_t instance, byte[] attributeName, out IntPtr attributeType);
 
 		/// <summary>
-		///		GetSPFFHeaderItemUnicode                                (https://rdf.bg/stepdoc/index.html?topic=GetSPFFHeaderItemUnicode&lang=CS64)
+		///		GetSPFFHeaderItemUnicode                                (https://rdf.bg/cis2doc/index.html?topic=GetSPFFHeaderItemUnicode&lang=CS64)
 		///
 		///	This call is deprecated, please use call GetSPFFHeaderItem instead
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "GetSPFFHeaderItemUnicode")]
+		[DllImport(libcis2engine, EntryPoint = "GetSPFFHeaderItemUnicode")]
 		public static extern int_t GetSPFFHeaderItemUnicode(int_t model, int_t itemIndex, int_t itemSubIndex, byte[] buffer, int_t bufferLength);
 
 		/// <summary>
-		///		engiGetAttrIndex                                        (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndex&lang=CS64)
+		///		engiGetAttrIndex                                        (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndex&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndex")]
 		public static extern int_t engiGetAttrIndex(int_t attribute);
 
 		/// <summary>
-		///		engiGetAttrIndexBN                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndexBN&lang=CS64)
+		///		engiGetAttrIndexBN                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndexBN&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
@@ -5913,25 +5913,25 @@ namespace RDF
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrIndexBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexBN")]
 		public static extern int_t engiGetAttrIndexBN(int_t entity, string attributeName);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrIndexBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexBN")]
 		public static extern int_t engiGetAttrIndexBN(int_t entity, byte[] attributeName);
 
 		/// <summary>
-		///		engiGetAttrIndexEx                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndexEx&lang=CS64)
+		///		engiGetAttrIndexEx                                      (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndexEx&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrIndexEx")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexEx")]
 		public static extern int_t engiGetAttrIndexEx(int_t attribute, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		/// <summary>
-		///		engiGetAttrIndexExBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndexExBN&lang=CS64)
+		///		engiGetAttrIndexExBN                                    (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrIndexExBN&lang=CS64)
 		///
 		///	This call works for non-complex entities and entities without multiple inheritance,
 		///	it is advised not to use this call for other schemas.
@@ -5948,20 +5948,20 @@ namespace RDF
 		///
 		///	This call is deprecated, use call engiGetEntityAttributePosition instead.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrIndexExBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexExBN")]
 		public static extern int_t engiGetAttrIndexExBN(int_t entity, string attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrIndexExBN")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrIndexExBN")]
 		public static extern int_t engiGetAttrIndexExBN(int_t entity, byte[] attributeName, [param: MarshalAs(UnmanagedType.U1)] bool countedWithParents, [param: MarshalAs(UnmanagedType.U1)] bool countedWithInverse);
 
 		/// <summary>
-		///		engiGetAttrNameByIndex                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrNameByIndex&lang=CS64)
+		///		engiGetAttrNameByIndex                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrNameByIndex&lang=CS64)
 		///
 		///	This call can be used to retrieve the name of the n-th argument of the given entity. Arguments of parent entities are included in the index. Both explicit and inverse attributes are included.
 		///
 		///	This call is deprecated, use SdaiAttr or attribute name as primary data and engiGetEntityAttributePosition.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrNameByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrNameByIndex")]
 		public static extern IntPtr engiGetAttrNameByIndex(int_t entity, int_t index, int_t valueType, out IntPtr attributeName);
 
 		public static string engiGetAttrNameByIndex(int_t entity, int_t index)
@@ -5974,22 +5974,22 @@ namespace RDF
 		}
 
 		/// <summary>
-		///		engiGetAttrTypeByIndex                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrTypeByIndex&lang=CS64)
+		///		engiGetAttrTypeByIndex                                  (https://rdf.bg/cis2doc/index.html?topic=engiGetAttrTypeByIndex&lang=CS64)
 		///
 		///	This call can be used to retrieve the type of the n-th argument of the given entity. In case of a select argument no relevant information is given by this call as it depends on the instance.
 		///	Arguments of parent entities are included in the index. Both explicit and inverse attributes are included.
 		///
 		///	This call is deprecated, use engiGetEntityAttributePosition, engiGetEntityAttributeByIterator, engiGetAttrType.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "engiGetAttrTypeByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "engiGetAttrTypeByIndex")]
 		public static extern void engiGetAttrTypeByIndex(int_t entity, int_t index, out int_t attributeType);
 
 		/// <summary>
-		///		xxxxGetAttrNameByIndex                                  (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrNameByIndex&lang=CS64)
+		///		xxxxGetAttrNameByIndex                                  (https://rdf.bg/cis2doc/index.html?topic=xxxxGetAttrNameByIndex&lang=CS64)
 		///
 		///	This call is deprecated, use SdaiAttr or attribute name as primary data and engiGetEntityAttributePosition, engiGetEntityAttributeByIterator, engiGetAttrName.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "xxxxGetAttrNameByIndex")]
+		[DllImport(libcis2engine, EntryPoint = "xxxxGetAttrNameByIndex")]
 		public static extern IntPtr xxxxGetAttrNameByIndex(int_t instance, int_t index, out IntPtr name);
 
 		//
@@ -5997,7 +5997,7 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		validateSetOptions                                      (https://rdf.bg/stepdoc/index.html?topic=validateSetOptions&lang=CS64)
+		///		validateSetOptions                                      (https://rdf.bg/cis2doc/index.html?topic=validateSetOptions&lang=CS64)
 		///
 		///	Allows to set a time limit in seconds, setting to 0 means no time limit.
 		///	Allows to set a count limit, setting to 0 means no count limit.
@@ -6021,11 +6021,11 @@ namespace RDF
 		///		bit 15:	(__CALL_ARGUMENT)					validateModel/validateInstance function argument should be model/instance
 		///		bit 63:	(__INTERNAL_ERROR)					unspecified error
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateSetOptions")]
+		[DllImport(libcis2engine, EntryPoint = "validateSetOptions")]
 		public static extern void validateSetOptions(int_t timeLimitSeconds, int_t issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] bool showEachIssueOnce, UInt64 issueTypes, UInt64 mask);
 
 		/// <summary>
-		///		validateGetOptions                                      (https://rdf.bg/stepdoc/index.html?topic=validateGetOptions&lang=CS64)
+		///		validateGetOptions                                      (https://rdf.bg/cis2doc/index.html?topic=validateGetOptions&lang=CS64)
 		///
 		///	Allows to get the time limit in seconds, value 0 means no time limit, input can be left to NULL if not relevant.
 		///	Allows to get the count limit, value 0 means no count limit, input can be left to NULL if not relevant.
@@ -6050,53 +6050,53 @@ namespace RDF
 		///		bit 15:	(__CALL_ARGUMENT)					validateModel/validateInstance function argument should be model/instance
 		///		bit 63:	(__INTERNAL_ERROR)					unspecified error
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetOptions")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetOptions")]
 		public static extern UInt64 validateGetOptions(out int_t timeLimitSeconds, out int_t issueCntLimit, [param: MarshalAs(UnmanagedType.U1)] out bool showEachIssueOnce, UInt64 mask);
 
 		/// <summary>
-		///		validateModel                                           (https://rdf.bg/stepdoc/index.html?topic=validateModel&lang=CS64)
+		///		validateModel                                           (https://rdf.bg/cis2doc/index.html?topic=validateModel&lang=CS64)
 		///
 		///	Apply validation of a model
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateModel")]
+		[DllImport(libcis2engine, EntryPoint = "validateModel")]
 		public static extern int_t validateModel(int_t model);
 
 		/// <summary>
-		///		validateInstance                                        (https://rdf.bg/stepdoc/index.html?topic=validateInstance&lang=CS64)
+		///		validateInstance                                        (https://rdf.bg/cis2doc/index.html?topic=validateInstance&lang=CS64)
 		///
 		///	Apply validation of an instance
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateInstance")]
+		[DllImport(libcis2engine, EntryPoint = "validateInstance")]
 		public static extern int_t validateInstance(int_t instance);
 
 		/// <summary>
-		///		validateFreeResults                                     (https://rdf.bg/stepdoc/index.html?topic=validateFreeResults&lang=CS64)
+		///		validateFreeResults                                     (https://rdf.bg/cis2doc/index.html?topic=validateFreeResults&lang=CS64)
 		///
 		///	Clean validation results
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateFreeResults")]
+		[DllImport(libcis2engine, EntryPoint = "validateFreeResults")]
 		public static extern void validateFreeResults(int_t results);
 
 		/// <summary>
-		///		validateGetFirstIssue                                   (https://rdf.bg/stepdoc/index.html?topic=validateGetFirstIssue&lang=CS64)
+		///		validateGetFirstIssue                                   (https://rdf.bg/cis2doc/index.html?topic=validateGetFirstIssue&lang=CS64)
 		///
 		///	Get first issue from validation results.
 		///	If no issues inside validation results or validation results is NULL it will return NULL.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetFirstIssue")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetFirstIssue")]
 		public static extern int_t validateGetFirstIssue(int_t results);
 
 		/// <summary>
-		///		validateGetNextIssue                                    (https://rdf.bg/stepdoc/index.html?topic=validateGetNextIssue&lang=CS64)
+		///		validateGetNextIssue                                    (https://rdf.bg/cis2doc/index.html?topic=validateGetNextIssue&lang=CS64)
 		///
 		///	Get next issue based on a given issue.
 		///	If no issues left or validation issue is NULL it will return NULL.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetNextIssue")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetNextIssue")]
 		public static extern int_t validateGetNextIssue(int_t issue);
 
 		/// <summary>
-		///		validateGetStatus                                       (https://rdf.bg/stepdoc/index.html?topic=validateGetStatus&lang=CS64)
+		///		validateGetStatus                                       (https://rdf.bg/cis2doc/index.html?topic=validateGetStatus&lang=CS64)
 		///
 		///	Return value is the issueStatus (enum_validation_status):
 		///
@@ -6106,11 +6106,11 @@ namespace RDF
 		///		value 3:	(__TIME_EXCEED)					validation was finished because of reach time limit
 		///		value 4:	(__COUNT_EXCEED)				validation was finished because of reach of issue's numbers limit
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetStatus")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetStatus")]
 		public static extern enum_validation_status validateGetStatus(int_t results);
 
 		/// <summary>
-		///		validateGetIssueType                                    (https://rdf.bg/stepdoc/index.html?topic=validateGetIssueType&lang=CS64)
+		///		validateGetIssueType                                    (https://rdf.bg/cis2doc/index.html?topic=validateGetIssueType&lang=CS64)
 		///
 		///	Return value is the issueType (enum_validation_type):
 		///
@@ -6132,71 +6132,71 @@ namespace RDF
 		///		bit 15:	(__CALL_ARGUMENT)					validateModel/validateInstance function argument should be model/instance
 		///		bit 63:	(__INTERNAL_ERROR)					unspecified error
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetIssueType")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetIssueType")]
 		public static extern enum_validation_type validateGetIssueType(int_t issue);
 
 		/// <summary>
-		///		validateGetInstance                                     (https://rdf.bg/stepdoc/index.html?topic=validateGetInstance&lang=CS64)
+		///		validateGetInstance                                     (https://rdf.bg/cis2doc/index.html?topic=validateGetInstance&lang=CS64)
 		///
 		///	Returns the (first) instance related to the given issue.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetInstance")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetInstance")]
 		public static extern int_t validateGetInstance(int_t issue);
 
 		/// <summary>
-		///		validateGetInstanceRelated                              (https://rdf.bg/stepdoc/index.html?topic=validateGetInstanceRelated&lang=CS64)
+		///		validateGetInstanceRelated                              (https://rdf.bg/cis2doc/index.html?topic=validateGetInstanceRelated&lang=CS64)
 		///
 		///	Returns the second instance related to the given issue (if relevant).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetInstanceRelated")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetInstanceRelated")]
 		public static extern int_t validateGetInstanceRelated(int_t issue);
 
 		/// <summary>
-		///		validateGetEntity                                       (https://rdf.bg/stepdoc/index.html?topic=validateGetEntity&lang=CS64)
+		///		validateGetEntity                                       (https://rdf.bg/cis2doc/index.html?topic=validateGetEntity&lang=CS64)
 		///
 		///	Returns the entity handle related to the given issue (if relevant).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetEntity")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetEntity")]
 		public static extern int_t validateGetEntity(int_t issue);
 
 		/// <summary>
-		///		validateGetAttr                                         (https://rdf.bg/stepdoc/index.html?topic=validateGetAttr&lang=CS64)
+		///		validateGetAttr                                         (https://rdf.bg/cis2doc/index.html?topic=validateGetAttr&lang=CS64)
 		///
 		///	Returns the attribute handle related to the given issue (if relevant).
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetAttr")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAttr")]
 		public static extern int_t validateGetAttr(int_t issue);
 
 		/// <summary>
-		///		validateGetAggrLevel                                    (https://rdf.bg/stepdoc/index.html?topic=validateGetAggrLevel&lang=CS64)
+		///		validateGetAggrLevel                                    (https://rdf.bg/cis2doc/index.html?topic=validateGetAggrLevel&lang=CS64)
 		///
 		///	Specifies nesting level of aggregation or 0.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetAggrLevel")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAggrLevel")]
 		public static extern int_t validateGetAggrLevel(int_t issue);
 
 		/// <summary>
-		///		validateGetAggrIndArray                                 (https://rdf.bg/stepdoc/index.html?topic=validateGetAggrIndArray&lang=CS64)
+		///		validateGetAggrIndArray                                 (https://rdf.bg/cis2doc/index.html?topic=validateGetAggrIndArray&lang=CS64)
 		///
 		///	Array of indices for each aggregation size is aggrLevel.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetAggrIndArray")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetAggrIndArray")]
 		public static extern int_t validateGetAggrIndArray(int_t issue);
 
 		/// <summary>
-		///		validateGetIssueLevel                                   (https://rdf.bg/stepdoc/index.html?topic=validateGetIssueLevel&lang=CS64)
+		///		validateGetIssueLevel                                   (https://rdf.bg/cis2doc/index.html?topic=validateGetIssueLevel&lang=CS64)
 		///
 		///	Returns the issue level (i.e. severity of the issue) of the issue given as input.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetIssueLevel")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetIssueLevel")]
 		public static extern int_t validateGetIssueLevel(int_t issue);
 
 		/// <summary>
-		///		validateGetDescription                                  (https://rdf.bg/stepdoc/index.html?topic=validateGetDescription&lang=CS64)
+		///		validateGetDescription                                  (https://rdf.bg/cis2doc/index.html?topic=validateGetDescription&lang=CS64)
 		///
 		///	Returns the description text of the issue given as input.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "validateGetDescription")]
+		[DllImport(libcis2engine, EntryPoint = "validateGetDescription")]
 		public static extern IntPtr validateGetDescription(int_t issue);
 
 		public static string validateGetDescriptionString(int_t issue)
@@ -6210,94 +6210,94 @@ namespace RDF
 		//
 
 		/// <summary>
-		///		initializeModellingInstance                             (https://rdf.bg/stepdoc/index.html?topic=initializeModellingInstance&lang=CS64)
+		///		initializeModellingInstance                             (https://rdf.bg/cis2doc/index.html?topic=initializeModellingInstance&lang=CS64)
 		///
 		///	This call is deprecated, please use call CalculateInstance().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "initializeModellingInstance")]
+		[DllImport(libcis2engine, EntryPoint = "initializeModellingInstance")]
 		public static extern int_t initializeModellingInstance(int_t model, out int_t noVertices, out int_t noIndices, double scale, int_t instance);
 
 		/// <summary>
-		///		finalizeModelling                                       (https://rdf.bg/stepdoc/index.html?topic=finalizeModelling&lang=CS64)
+		///		finalizeModelling                                       (https://rdf.bg/cis2doc/index.html?topic=finalizeModelling&lang=CS64)
 		///
 		///	This call is deprecated, please use call UpdateInstanceVertexBuffer() and UpdateInstanceIndexBuffer().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "finalizeModelling")]
+		[DllImport(libcis2engine, EntryPoint = "finalizeModelling")]
 		public static extern int_t finalizeModelling(int_t model, out float vertices, out int_t indices, int_t FVF);
 
 		/// <summary>
-		///		getInstanceInModelling                                  (https://rdf.bg/stepdoc/index.html?topic=getInstanceInModelling&lang=CS64)
+		///		getInstanceInModelling                                  (https://rdf.bg/cis2doc/index.html?topic=getInstanceInModelling&lang=CS64)
 		///
 		///	This call is deprecated, there is no direct/easy replacement although the functionality is present. If you still use this call please contact RDF to find a solution together.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getInstanceInModelling")]
+		[DllImport(libcis2engine, EntryPoint = "getInstanceInModelling")]
 		public static extern int_t getInstanceInModelling(int_t model, int_t instance, int_t mode, out int_t startVertex, out int_t startIndex, out int_t primitiveCount);
 
 		/// <summary>
-		///		setVertexOffset                                         (https://rdf.bg/stepdoc/index.html?topic=setVertexOffset&lang=CS64)
+		///		setVertexOffset                                         (https://rdf.bg/cis2doc/index.html?topic=setVertexOffset&lang=CS64)
 		///
 		///	This call is deprecated, please use call SetVertexBufferOffset().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setVertexOffset")]
+		[DllImport(libcis2engine, EntryPoint = "setVertexOffset")]
 		public static extern void setVertexOffset(int_t model, double x, double y, double z);
 
 		/// <summary>
-		///		setFormat                                               (https://rdf.bg/stepdoc/index.html?topic=setFormat&lang=CS64)
+		///		setFormat                                               (https://rdf.bg/cis2doc/index.html?topic=setFormat&lang=CS64)
 		///
 		///	This call is deprecated, please use call SetFormat().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "setFormat")]
+		[DllImport(libcis2engine, EntryPoint = "setFormat")]
 		public static extern void setFormat(int_t model, int_t setting, int_t mask);
 
 		/// <summary>
-		///		getConceptualFaceCnt                                    (https://rdf.bg/stepdoc/index.html?topic=getConceptualFaceCnt&lang=CS64)
+		///		getConceptualFaceCnt                                    (https://rdf.bg/cis2doc/index.html?topic=getConceptualFaceCnt&lang=CS64)
 		///
 		///	This call is deprecated, please use call GetConceptualFaceCnt().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getConceptualFaceCnt")]
+		[DllImport(libcis2engine, EntryPoint = "getConceptualFaceCnt")]
 		public static extern int_t getConceptualFaceCnt(int_t instance);
 
 		/// <summary>
-		///		getConceptualFaceEx                                     (https://rdf.bg/stepdoc/index.html?topic=getConceptualFaceEx&lang=CS64)
+		///		getConceptualFaceEx                                     (https://rdf.bg/cis2doc/index.html?topic=getConceptualFaceEx&lang=CS64)
 		///
 		///	This call is deprecated, please use call GetConceptualFaceEx().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "getConceptualFaceEx")]
+		[DllImport(libcis2engine, EntryPoint = "getConceptualFaceEx")]
 		public static extern int_t getConceptualFaceEx(int_t instance, int_t index, out int_t startIndexTriangles, out int_t noIndicesTriangles, out int_t startIndexLines, out int_t noIndicesLines, out int_t startIndexPoints, out int_t noIndicesPoints, out int_t startIndexFacePolygons, out int_t noIndicesFacePolygons, out int_t startIndexConceptualFacePolygons, out int_t noIndicesConceptualFacePolygons);
 
 		/// <summary>
-		///		createGeometryConversion                                (https://rdf.bg/stepdoc/index.html?topic=createGeometryConversion&lang=CS64)
+		///		createGeometryConversion                                (https://rdf.bg/cis2doc/index.html?topic=createGeometryConversion&lang=CS64)
 		///
 		///	This call is deprecated, please use call owlBuildInstance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "createGeometryConversion")]
+		[DllImport(libcis2engine, EntryPoint = "createGeometryConversion")]
 		public static extern void createGeometryConversion(int_t instance, out Int64 owlInstance);
 
 		/// <summary>
-		///		convertInstance                                         (https://rdf.bg/stepdoc/index.html?topic=convertInstance&lang=CS64)
+		///		convertInstance                                         (https://rdf.bg/cis2doc/index.html?topic=convertInstance&lang=CS64)
 		///
 		///	This call is deprecated, please use call owlBuildInstance.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "convertInstance")]
+		[DllImport(libcis2engine, EntryPoint = "convertInstance")]
 		public static extern void convertInstance(int_t instance);
 
 		/// <summary>
-		///		initializeModellingInstanceEx                           (https://rdf.bg/stepdoc/index.html?topic=initializeModellingInstanceEx&lang=CS64)
+		///		initializeModellingInstanceEx                           (https://rdf.bg/cis2doc/index.html?topic=initializeModellingInstanceEx&lang=CS64)
 		///
 		///	This call is deprecated, please use call CalculateInstance().
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "initializeModellingInstanceEx")]
+		[DllImport(libcis2engine, EntryPoint = "initializeModellingInstanceEx")]
 		public static extern int_t initializeModellingInstanceEx(int_t model, out int_t noVertices, out int_t noIndices, double scale, int_t instance, int_t instanceList);
 
 		/// <summary>
-		///		exportModellingAsOWL                                    (https://rdf.bg/stepdoc/index.html?topic=exportModellingAsOWL&lang=CS64)
+		///		exportModellingAsOWL                                    (https://rdf.bg/cis2doc/index.html?topic=exportModellingAsOWL&lang=CS64)
 		///
 		///	This call is deprecated, please contact us if you use this call.
 		/// </summary>
-		[DllImport(libstepengine, EntryPoint = "exportModellingAsOWL")]
+		[DllImport(libcis2engine, EntryPoint = "exportModellingAsOWL")]
 		public static extern void exportModellingAsOWL(int_t model, string fileName);
 
-		[DllImport(libstepengine, EntryPoint = "exportModellingAsOWL")]
+		[DllImport(libcis2engine, EntryPoint = "exportModellingAsOWL")]
 		public static extern void exportModellingAsOWL(int_t model, byte[] fileName);
 
 		/// <summary>
@@ -6433,9 +6433,9 @@ namespace RDF
 		public const UInt64 flagbit31 = 2147483648;		// 2^^31   1000.0000..0000.0000  0000.0000..0000.0000
 
 #if LINUX
-		public const string libengine = @"libstepengine.so";	//	Linux shared library
+		public const string libengine = @"libcis2engine.so";	//	Linux shared library
 #else
-		public const string libengine = @"stepengine.dll";		//	Windows DLL
+		public const string libengine = @"cis2engine.dll";		//	Windows DLL
 #endif
 
 		//
